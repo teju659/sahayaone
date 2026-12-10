@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile without sensitive contact PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["community", "coordinator", "admin"] },
+        "preferredLanguage": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "district": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorised operations administrator or coordinator grant record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["coordinator", "admin"] },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "SahayaCase": {
+      "title": "SahayaCase",
+      "description": "Central SAHAYA CASE PASSPORT representing a reported emergency need and its full verified lifecycle.",
+      "type": "object",
+      "properties": {
+        "caseCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "communityName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "location": { "type": "object" },
+        "category": { "type": "string", "enum": ["Water & Sanitation", "Medical Aid", "Food & Rations", "Shelter & Bedding", "Power & Communications", "Rescue & Evacuation"] },
+        "reportedSituation": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "peopleAffected": { "type": "integer" },
+        "vulnerableCount": { "type": "integer" },
+        "evidenceStatus": { "type": "string", "enum": ["User reported", "Supporting information provided", "Awaiting verification", "Human verified", "Conflicting information"] },
+        "evidenceNotes": { "type": "string", "maxLength": 1000 },
+        "requiredSupplies": { "type": "array" },
+        "remainingShortages": { "type": "array" },
+        "priority": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+        "status": { "type": "string", "enum": ["REPORTED", "UNDER REVIEW", "VERIFIED", "PRIORITISED", "RESOURCE MATCHED", "ACTION PROPOSED", "APPROVED", "IN PROGRESS", "PARTIALLY RESOLVED", "RESOLVED", "REJECTED", "CANCELLED", "SUSPENDED", "AWAITING INFORMATION"] },
+        "aiAnalysis": { "type": "object" },
+        "weatherConsiderations": { "type": "object" },
+        "assignedCoordinatorId": { "type": "string", "maxLength": 128 },
+        "assignedCoordinatorName": { "type": "string", "maxLength": 120 },
+        "approvedActionPlan": { "type": "string", "maxLength": 2000 },
+        "recipientConfirmation": { "type": "object" },
+        "finalOutcome": { "type": "string", "maxLength": 1000 },
+        "nextPendingStep": { "type": "string", "maxLength": 200 },
+        "nextResponsibleRole": { "type": "string", "maxLength": 100 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "isPublicVisible": { "type": "boolean" },
+        "isSimulated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["caseCode", "title", "communityName", "location", "category", "reportedSituation", "peopleAffected", "evidenceStatus", "priority", "status", "reporterUid", "isPublicVisible", "isSimulated", "createdAt", "updatedAt"]
+    },
+    "CaseContactPrivate": {
+      "title": "CaseContactPrivate",
+      "description": "Isolated PII contact details for a reported case, accessible only to the reporter and authorised coordinators.",
+      "type": "object",
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "exactAddress": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["caseId", "reporterUid", "createdAt"]
+    },
+    "CaseTimelineEvent": {
+      "title": "CaseTimelineEvent",
+      "description": "Immutable audit event inside a Case Passport.",
+      "type": "object",
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "maxLength": 64 },
+        "actionType": { "type": "string", "maxLength": 64 },
+        "fromStatus": { "type": "string", "maxLength": 40 },
+        "toStatus": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "evidenceNote": { "type": "string", "maxLength": 600 },
+        "executionId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["caseId", "actorUid", "actorName", "actorRole", "actionType", "summary", "createdAt"]
+    },
+    "AgentExecution": {
+      "title": "AgentExecution",
+      "description": "Structured execution audit record for the 7-agent humanitarian intelligence swarm.",
+      "type": "object",
+      "properties": {
+        "executionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "enum": ["SIGNAL_SCOUT", "TRUST_VERIFICATION", "WEATHER_ROUTE", "RESOURCE_SCOUT", "FAIRNESS_PRIORITY", "RELIEF_COORDINATOR", "PROOF_ACCOUNTABILITY"] },
+        "status": { "type": "string", "enum": ["COMPLETED", "FAILED", "RETRYING"] },
+        "triggeredByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inputSummary": { "type": "string", "maxLength": 500 },
+        "outputSummary": { "type": "string", "maxLength": 1500 },
+        "confidenceNote": { "type": "string", "maxLength": 300 },
+        "humanApprovalRequired": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["executionId", "caseId", "agentName", "status", "triggeredByUid", "outputSummary", "humanApprovalRequired", "createdAt"]
+    },
+    "Warehouse": {
+      "title": "Warehouse",
+      "description": "Relief warehouse inventory and public verified assistance center.",
+      "type": "object",
+      "properties": {
+        "warehouseCode": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "managerName": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "isPublicAssistancePoint": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["warehouseCode", "name", "city", "state", "items", "isPublicAssistancePoint", "updatedAt"]
+    },
+    "ReliefOrder": {
+      "title": "ReliefOrder",
+      "description": "Operational relief dispatch order linked to a Case Passport.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseCode": { "type": "string", "maxLength": 32 },
+        "sourceWarehouseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceWarehouseName": { "type": "string", "maxLength": 140 },
+        "destination": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "requestedSupplies": { "type": "array" },
+        "approvedQuantities": { "type": "array" },
+        "assignedCoordinatorId": { "type": "string", "maxLength": 128 },
+        "assignedCoordinatorName": { "type": "string", "maxLength": 120 },
+        "dispatchStatus": { "type": "string", "enum": ["DRAFT", "PENDING_REVIEW", "APPROVED", "REJECTED", "DISPATCHED", "IN_TRANSIT", "DELAYED", "DELIVERED", "CANCELLED"] },
+        "deliveryStatus": { "type": "string", "maxLength": 120 },
+        "responsibleUserUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "responsibleUserName": { "type": "string", "maxLength": 120 },
+        "cancellationReason": { "type": "string", "maxLength": 400 },
+        "completionEvidence": { "type": "string", "maxLength": 600 },
+        "isPublicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "caseId", "caseCode", "sourceWarehouseId", "sourceWarehouseName", "destination", "requestedSupplies", "approvedQuantities", "dispatchStatus", "deliveryStatus", "responsibleUserUid", "isPublicVisible", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Verified humanitarian relief campaign supporting active cases.",
+      "type": "object",
+      "properties": {
+        "campaignCode": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 800 },
+        "linkedCaseId": { "type": "string", "maxLength": 128 },
+        "linkedCaseCode": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 120 },
+        "targetAmountInr": { "type": "integer" },
+        "raisedAmountInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["VERIFIED", "COMPLETED", "PAUSED"] },
+        "imagePath": { "type": "string", "maxLength": 240 },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["campaignCode", "title", "category", "location", "targetAmountInr", "raisedAmountInr", "status", "isPublic", "updatedAt"]
+    },
+    "Contribution": {
+      "title": "Contribution",
+      "description": "Demo QR contribution record linked to a verified campaign.",
+      "type": "object",
+      "properties": {
+        "contributionCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "campaignId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseId": { "type": "string", "maxLength": 128 },
+        "donorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorDisplayName": { "type": "string", "maxLength": 120 },
+        "amountInr": { "type": "integer" },
+        "paymentMode": { "type": "string", "enum": ["DEMO_QR_UPI"] },
+        "demoReferenceId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["DEMO_VERIFIED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contributionCode", "campaignId", "donorUid", "amountInr", "paymentMode", "demoReferenceId", "status", "createdAt"]
+    },
+    "VolunteerOpportunity": {
+      "title": "VolunteerOpportunity",
+      "description": "Verified field or coordination volunteer opportunity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 120 },
+        "linkedCaseId": { "type": "string", "maxLength": 128 },
+        "skillsNeeded": { "type": "string", "maxLength": 200 },
+        "slotsTotal": { "type": "integer" },
+        "slotsFilled": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "FILLED", "CLOSED"] },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "location", "skillsNeeded", "slotsTotal", "slotsFilled", "status", "isPublic", "updatedAt"]
+    },
+    "VolunteerSignup": {
+      "title": "VolunteerSignup",
+      "description": "Volunteer commitment linked to a verified opportunity.",
+      "type": "object",
+      "properties": {
+        "opportunityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "volunteerName": { "type": "string", "maxLength": 120 },
+        "availability": { "type": "string", "maxLength": 120 },
+        "skills": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["REGISTERED", "CONFIRMED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["opportunityId", "userUid", "volunteerName", "availability", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile preferences and assigned role."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorised operations coordinators and administrators."
+    },
+    "/cases/{caseId}": {
+      "schema": { "$ref": "#/entities/SahayaCase" },
+      "description": "SAHAYA Case Passport documents."
+    },
+    "/cases/{caseId}/timeline/{eventId}": {
+      "schema": { "$ref": "#/entities/CaseTimelineEvent" },
+      "description": "Immutable case audit timeline."
+    },
+    "/case_contacts/{caseId}": {
+      "schema": { "$ref": "#/entities/CaseContactPrivate" },
+      "description": "Isolated reporter contact PII."
+    },
+    "/agent_executions/{executionId}": {
+      "schema": { "$ref": "#/entities/AgentExecution" },
+      "description": "Multi-agent swarm execution logs."
+    },
+    "/warehouses/{warehouseId}": {
+      "schema": { "$ref": "#/entities/Warehouse" },
+      "description": "Relief warehouse inventory and public assistance locations."
+    },
+    "/relief_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ReliefOrder" },
+      "description": "Dispatch and delivery relief orders."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Verified relief campaigns."
+    },
+    "/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/Contribution" },
+      "description": "Demo QR contribution records."
+    },
+    "/volunteers/{opportunityId}": {
+      "schema": { "$ref": "#/entities/VolunteerOpportunity" },
+      "description": "Volunteer deployment opportunities."
+    },
+    "/volunteer_signups/{signupId}": {
+      "schema": { "$ref": "#/entities/VolunteerSignup" },
+      "description": "Volunteer sign-ups."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SAHAYA ONE",
+  "description": "Every Need Has a Next Step. An AI-powered humanitarian response, emergency intelligence and logistics coordination platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

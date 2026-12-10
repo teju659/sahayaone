@@ -1,0 +1,505 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Startup connection check document (read-only ping)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'tejeswaninandyala1104@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStaff() {
+      return isAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'role', 'preferredLanguage', 'district', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role in ['community', 'coordinator', 'admin'] &&
+        data.preferredLanguage is string && data.preferredLanguage.size() >= 2 && data.preferredLanguage.size() <= 16 &&
+        (!('district' in data) || (data.district is string && data.district.size() <= 120)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'role', 'grantedBy', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.role in ['coordinator', 'admin'] &&
+        (!('grantedBy' in data) || (data.grantedBy is string && data.grantedBy.size() <= 128)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCase(data) {
+      return data.keys().hasAll([
+          'caseCode', 'title', 'communityName', 'location', 'category',
+          'reportedSituation', 'peopleAffected', 'evidenceStatus', 'priority',
+          'status', 'reporterUid', 'isPublicVisible', 'isSimulated', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'caseCode', 'title', 'communityName', 'location', 'category',
+          'reportedSituation', 'peopleAffected', 'vulnerableCount', 'evidenceStatus',
+          'evidenceNotes', 'requiredSupplies', 'remainingShortages', 'priority',
+          'status', 'aiAnalysis', 'weatherConsiderations', 'assignedCoordinatorId',
+          'assignedCoordinatorName', 'approvedActionPlan', 'recipientConfirmation',
+          'finalOutcome', 'nextPendingStep', 'nextResponsibleRole',
+          'reporterUid', 'reporterName', 'isPublicVisible', 'isSimulated',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.caseCode is string && data.caseCode.size() >= 4 && data.caseCode.size() <= 32 && data.caseCode.matches('^[A-Z0-9\\-]+$') &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        data.communityName is string && data.communityName.size() >= 2 && data.communityName.size() <= 120 &&
+        data.location is map &&
+        data.location.keys().hasAll(['district', 'state']) &&
+        data.location.district is string && data.location.district.size() >= 1 && data.location.district.size() <= 80 &&
+        data.location.state is string && data.location.state.size() >= 1 && data.location.state.size() <= 80 &&
+        data.category in ['Water & Sanitation', 'Medical Aid', 'Food & Rations', 'Shelter & Bedding', 'Power & Communications', 'Rescue & Evacuation'] &&
+        data.reportedSituation is string && data.reportedSituation.size() >= 5 && data.reportedSituation.size() <= 2000 &&
+        data.peopleAffected is int && data.peopleAffected >= 1 && data.peopleAffected <= 1000000 &&
+        (!('vulnerableCount' in data) || (data.vulnerableCount is int && data.vulnerableCount >= 0 && data.vulnerableCount <= 1000000)) &&
+        data.evidenceStatus in ['User reported', 'Supporting information provided', 'Awaiting verification', 'Human verified', 'Conflicting information'] &&
+        (!('evidenceNotes' in data) || (data.evidenceNotes is string && data.evidenceNotes.size() <= 1000)) &&
+        (!('requiredSupplies' in data) || (data.requiredSupplies is list && data.requiredSupplies.size() <= 10 && (data.requiredSupplies.size() == 0 || data.requiredSupplies[0] is map))) &&
+        (!('remainingShortages' in data) || (data.remainingShortages is list && data.remainingShortages.size() <= 10 && (data.remainingShortages.size() == 0 || data.remainingShortages[0] is map))) &&
+        data.priority in ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'] &&
+        data.status in [
+          'REPORTED', 'UNDER REVIEW', 'VERIFIED', 'PRIORITISED',
+          'RESOURCE MATCHED', 'ACTION PROPOSED', 'APPROVED', 'IN PROGRESS',
+          'PARTIALLY RESOLVED', 'RESOLVED', 'REJECTED', 'CANCELLED',
+          'SUSPENDED', 'AWAITING INFORMATION'
+        ] &&
+        (!('aiAnalysis' in data) || data.aiAnalysis is map) &&
+        (!('weatherConsiderations' in data) || data.weatherConsiderations is map) &&
+        (!('assignedCoordinatorId' in data) || (data.assignedCoordinatorId is string && data.assignedCoordinatorId.size() <= 128)) &&
+        (!('assignedCoordinatorName' in data) || (data.assignedCoordinatorName is string && data.assignedCoordinatorName.size() <= 120)) &&
+        (!('approvedActionPlan' in data) || (data.approvedActionPlan is string && data.approvedActionPlan.size() <= 2000)) &&
+        (!('recipientConfirmation' in data) || data.recipientConfirmation is map) &&
+        (!('finalOutcome' in data) || (data.finalOutcome is string && data.finalOutcome.size() <= 1000)) &&
+        (!('nextPendingStep' in data) || (data.nextPendingStep is string && data.nextPendingStep.size() <= 200)) &&
+        (!('nextResponsibleRole' in data) || (data.nextResponsibleRole is string && data.nextResponsibleRole.size() <= 100)) &&
+        isValidId(data.reporterUid) &&
+        (!('reporterName' in data) || (data.reporterName is string && data.reporterName.size() <= 120)) &&
+        data.isPublicVisible is bool &&
+        data.isSimulated is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCaseContact(data, caseId) {
+      return data.keys().hasAll(['caseId', 'reporterUid', 'createdAt']) &&
+        data.keys().hasOnly(['caseId', 'reporterUid', 'contactPhone', 'exactAddress', 'createdAt']) &&
+        data.caseId == caseId &&
+        isValidId(data.reporterUid) &&
+        (!('contactPhone' in data) || (data.contactPhone is string && data.contactPhone.size() <= 32)) &&
+        (!('exactAddress' in data) || (data.exactAddress is string && data.exactAddress.size() <= 300)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTimelineEvent(data, caseId) {
+      return data.keys().hasAll(['caseId', 'actorUid', 'actorName', 'actorRole', 'actionType', 'summary', 'createdAt']) &&
+        data.keys().hasOnly(['caseId', 'actorUid', 'actorName', 'actorRole', 'actionType', 'fromStatus', 'toStatus', 'summary', 'evidenceNote', 'executionId', 'createdAt']) &&
+        data.caseId == caseId &&
+        isValidId(data.actorUid) &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 120 &&
+        data.actorRole is string && data.actorRole.size() >= 1 && data.actorRole.size() <= 64 &&
+        data.actionType is string && data.actionType.size() >= 1 && data.actionType.size() <= 64 &&
+        (!('fromStatus' in data) || (data.fromStatus is string && data.fromStatus.size() <= 40)) &&
+        (!('toStatus' in data) || (data.toStatus is string && data.toStatus.size() <= 40)) &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 600 &&
+        (!('evidenceNote' in data) || (data.evidenceNote is string && data.evidenceNote.size() <= 600)) &&
+        (!('executionId' in data) || (data.executionId is string && data.executionId.size() <= 128)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAgentExecution(data) {
+      return data.keys().hasAll(['executionId', 'caseId', 'agentName', 'status', 'triggeredByUid', 'outputSummary', 'humanApprovalRequired', 'createdAt']) &&
+        data.keys().hasOnly(['executionId', 'caseId', 'agentName', 'status', 'triggeredByUid', 'inputSummary', 'outputSummary', 'confidenceNote', 'humanApprovalRequired', 'createdAt']) &&
+        isValidId(data.executionId) &&
+        isValidId(data.caseId) &&
+        data.agentName in ['SIGNAL_SCOUT', 'TRUST_VERIFICATION', 'WEATHER_ROUTE', 'RESOURCE_SCOUT', 'FAIRNESS_PRIORITY', 'RELIEF_COORDINATOR', 'PROOF_ACCOUNTABILITY'] &&
+        data.status in ['COMPLETED', 'FAILED', 'RETRYING'] &&
+        isValidId(data.triggeredByUid) &&
+        (!('inputSummary' in data) || (data.inputSummary is string && data.inputSummary.size() <= 500)) &&
+        data.outputSummary is string && data.outputSummary.size() >= 1 && data.outputSummary.size() <= 1500 &&
+        (!('confidenceNote' in data) || (data.confidenceNote is string && data.confidenceNote.size() <= 300)) &&
+        data.humanApprovalRequired is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWarehouse(data) {
+      return data.keys().hasAll(['warehouseCode', 'name', 'city', 'state', 'items', 'isPublicAssistancePoint', 'updatedAt']) &&
+        data.keys().hasOnly(['warehouseCode', 'name', 'city', 'state', 'lat', 'lng', 'managerName', 'items', 'isPublicAssistancePoint', 'updatedAt']) &&
+        data.warehouseCode is string && data.warehouseCode.size() >= 2 && data.warehouseCode.size() <= 32 && data.warehouseCode.matches('^[A-Z0-9\\-]+$') &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 140 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.state is string && data.state.size() >= 1 && data.state.size() <= 80 &&
+        (!('lat' in data) || data.lat is number) &&
+        (!('lng' in data) || data.lng is number) &&
+        (!('managerName' in data) || (data.managerName is string && data.managerName.size() <= 120)) &&
+        data.items is list && data.items.size() <= 25 && (data.items.size() == 0 || data.items[0] is map) &&
+        data.isPublicAssistancePoint is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReliefOrder(data) {
+      return data.keys().hasAll([
+          'orderCode', 'caseId', 'caseCode', 'sourceWarehouseId', 'sourceWarehouseName',
+          'destination', 'requestedSupplies', 'approvedQuantities', 'dispatchStatus',
+          'deliveryStatus', 'responsibleUserUid', 'isPublicVisible', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderCode', 'caseId', 'caseCode', 'sourceWarehouseId', 'sourceWarehouseName',
+          'destination', 'requestedSupplies', 'approvedQuantities', 'assignedCoordinatorId',
+          'assignedCoordinatorName', 'dispatchStatus', 'deliveryStatus', 'responsibleUserUid',
+          'responsibleUserName', 'cancellationReason', 'completionEvidence', 'isPublicVisible',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.orderCode is string && data.orderCode.size() >= 4 && data.orderCode.size() <= 32 && data.orderCode.matches('^[A-Z0-9\\-]+$') &&
+        isValidId(data.caseId) &&
+        data.caseCode is string && data.caseCode.size() >= 4 && data.caseCode.size() <= 32 &&
+        isValidId(data.sourceWarehouseId) &&
+        data.sourceWarehouseName is string && data.sourceWarehouseName.size() >= 2 && data.sourceWarehouseName.size() <= 140 &&
+        data.destination is string && data.destination.size() >= 2 && data.destination.size() <= 200 &&
+        data.requestedSupplies is list && data.requestedSupplies.size() <= 10 && (data.requestedSupplies.size() == 0 || data.requestedSupplies[0] is map) &&
+        data.approvedQuantities is list && data.approvedQuantities.size() <= 10 && (data.approvedQuantities.size() == 0 || data.approvedQuantities[0] is map) &&
+        (!('assignedCoordinatorId' in data) || (data.assignedCoordinatorId is string && data.assignedCoordinatorId.size() <= 128)) &&
+        (!('assignedCoordinatorName' in data) || (data.assignedCoordinatorName is string && data.assignedCoordinatorName.size() <= 120)) &&
+        data.dispatchStatus in ['DRAFT', 'PENDING_REVIEW', 'APPROVED', 'REJECTED', 'DISPATCHED', 'IN_TRANSIT', 'DELAYED', 'DELIVERED', 'CANCELLED'] &&
+        data.deliveryStatus is string && data.deliveryStatus.size() >= 1 && data.deliveryStatus.size() <= 120 &&
+        isValidId(data.responsibleUserUid) &&
+        (!('responsibleUserName' in data) || (data.responsibleUserName is string && data.responsibleUserName.size() <= 120)) &&
+        (!('cancellationReason' in data) || (data.cancellationReason is string && data.cancellationReason.size() <= 400)) &&
+        (!('completionEvidence' in data) || (data.completionEvidence is string && data.completionEvidence.size() <= 600)) &&
+        data.isPublicVisible is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll(['campaignCode', 'title', 'category', 'location', 'targetAmountInr', 'raisedAmountInr', 'status', 'isPublic', 'updatedAt']) &&
+        data.keys().hasOnly(['campaignCode', 'title', 'description', 'linkedCaseId', 'linkedCaseCode', 'category', 'location', 'targetAmountInr', 'raisedAmountInr', 'status', 'imagePath', 'isPublic', 'updatedAt']) &&
+        data.campaignCode is string && data.campaignCode.size() >= 3 && data.campaignCode.size() <= 32 && data.campaignCode.matches('^[A-Z0-9\\-]+$') &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 800)) &&
+        (!('linkedCaseId' in data) || (data.linkedCaseId is string && data.linkedCaseId.size() <= 128)) &&
+        (!('linkedCaseCode' in data) || (data.linkedCaseCode is string && data.linkedCaseCode.size() <= 32)) &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 64 &&
+        data.location is string && data.location.size() >= 2 && data.location.size() <= 120 &&
+        data.targetAmountInr is int && data.targetAmountInr >= 100 &&
+        data.raisedAmountInr is int && data.raisedAmountInr >= 0 &&
+        data.status in ['VERIFIED', 'COMPLETED', 'PAUSED'] &&
+        (!('imagePath' in data) || (data.imagePath is string && data.imagePath.size() <= 240)) &&
+        data.isPublic is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContribution(data) {
+      return data.keys().hasAll(['contributionCode', 'campaignId', 'donorUid', 'amountInr', 'paymentMode', 'demoReferenceId', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['contributionCode', 'campaignId', 'caseId', 'donorUid', 'donorDisplayName', 'amountInr', 'paymentMode', 'demoReferenceId', 'status', 'createdAt']) &&
+        data.contributionCode is string && data.contributionCode.size() >= 4 && data.contributionCode.size() <= 32 && data.contributionCode.matches('^[A-Z0-9\\-]+$') &&
+        isValidId(data.campaignId) &&
+        (!('caseId' in data) || (data.caseId is string && data.caseId.size() <= 128)) &&
+        isValidId(data.donorUid) &&
+        (!('donorDisplayName' in data) || (data.donorDisplayName is string && data.donorDisplayName.size() <= 120)) &&
+        data.amountInr is int && data.amountInr >= 10 && data.amountInr <= 10000000 &&
+        data.paymentMode == 'DEMO_QR_UPI' &&
+        data.demoReferenceId is string && data.demoReferenceId.size() >= 4 && data.demoReferenceId.size() <= 64 &&
+        data.status == 'DEMO_VERIFIED' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidVolunteerOpportunity(data) {
+      return data.keys().hasAll(['title', 'location', 'skillsNeeded', 'slotsTotal', 'slotsFilled', 'status', 'isPublic', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'location', 'linkedCaseId', 'skillsNeeded', 'slotsTotal', 'slotsFilled', 'status', 'isPublic', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 140 &&
+        data.location is string && data.location.size() >= 2 && data.location.size() <= 120 &&
+        (!('linkedCaseId' in data) || (data.linkedCaseId is string && data.linkedCaseId.size() <= 128)) &&
+        data.skillsNeeded is string && data.skillsNeeded.size() >= 2 && data.skillsNeeded.size() <= 200 &&
+        data.slotsTotal is int && data.slotsTotal >= 1 &&
+        data.slotsFilled is int && data.slotsFilled >= 0 &&
+        data.status in ['OPEN', 'FILLED', 'CLOSED'] &&
+        data.isPublic is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVolunteerSignup(data) {
+      return data.keys().hasAll(['opportunityId', 'userUid', 'volunteerName', 'availability', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['opportunityId', 'userUid', 'volunteerName', 'availability', 'skills', 'status', 'createdAt']) &&
+        isValidId(data.opportunityId) &&
+        isValidId(data.userUid) &&
+        data.volunteerName is string && data.volunteerName.size() >= 1 && data.volunteerName.size() <= 120 &&
+        data.availability is string && data.availability.size() >= 1 && data.availability.size() <= 120 &&
+        (!('skills' in data) || (data.skills is string && data.skills.size() <= 200)) &&
+        data.status in ['REGISTERED', 'CONFIRMED'] &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId) &&
+        isValidUser(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        (incoming().role == 'community' || isAdmin()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'district', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminMember(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(userId) && isValidAdminMember(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /cases/{caseId} {
+      allow get: if isValidId(caseId) && (
+        resource.data.isPublicVisible == true ||
+        isStaff() ||
+        (isSignedIn() && resource.data.reporterUid == request.auth.uid)
+      );
+      allow list: if (
+        resource.data.isPublicVisible == true ||
+        isStaff() ||
+        (isSignedIn() && resource.data.reporterUid == request.auth.uid)
+      );
+      allow create: if isVerified() && isValidId(caseId) &&
+        isValidCase(incoming()) &&
+        incoming().reporterUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isStaff() || (
+            incoming().status == 'REPORTED' &&
+            incoming().evidenceStatus in ['User reported', 'Supporting information provided']
+          )
+        );
+      allow update: if isVerified() && isValidId(caseId) &&
+        isValidCase(incoming()) &&
+        incoming().reporterUid == existing().reporterUid &&
+        incoming().caseCode == existing().caseCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isStaff() || (
+            isOwner(existing().reporterUid) &&
+            !(existing().status in ['RESOLVED', 'CANCELLED', 'REJECTED']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['evidenceNotes', 'recipientConfirmation', 'reportedSituation', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(caseId);
+
+      match /timeline/{eventId} {
+        allow get: if isValidId(caseId) && isValidId(eventId) && (
+          get(/databases/$(database)/documents/cases/$(caseId)).data.isPublicVisible == true ||
+          isStaff() ||
+          (isSignedIn() && get(/databases/$(database)/documents/cases/$(caseId)).data.reporterUid == request.auth.uid)
+        );
+        allow list: if isValidId(caseId) && (
+          get(/databases/$(database)/documents/cases/$(caseId)).data.isPublicVisible == true ||
+          isStaff() ||
+          (isSignedIn() && get(/databases/$(database)/documents/cases/$(caseId)).data.reporterUid == request.auth.uid)
+        );
+        allow create: if isVerified() && isValidId(caseId) && isValidId(eventId) &&
+          existsAfter(/databases/$(database)/documents/cases/$(caseId)) &&
+          isValidTimelineEvent(incoming(), caseId) &&
+          incoming().actorUid == request.auth.uid &&
+          incoming().createdAt == request.time && (
+            isStaff() ||
+            getAfter(/databases/$(database)/documents/cases/$(caseId)).data.reporterUid == request.auth.uid
+          );
+        allow update, delete: if false;
+      }
+    }
+
+    match /case_contacts/{caseId} {
+      allow get: if isValidId(caseId) && (
+        isStaff() ||
+        (isSignedIn() && resource.data.reporterUid == request.auth.uid)
+      );
+      allow list: if isStaff() || (isSignedIn() && resource.data.reporterUid == request.auth.uid);
+      allow create: if isVerified() && isValidId(caseId) &&
+        existsAfter(/databases/$(database)/documents/cases/$(caseId)) &&
+        isValidCaseContact(incoming(), caseId) &&
+        incoming().reporterUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if isAdmin() && isValidId(caseId);
+    }
+
+    match /agent_executions/{executionId} {
+      allow get: if isValidId(executionId) && (
+        isStaff() ||
+        (isSignedIn() && resource.data.triggeredByUid == request.auth.uid)
+      );
+      allow list: if isStaff() || (isSignedIn() && resource.data.triggeredByUid == request.auth.uid);
+      allow create: if isVerified() && isValidId(executionId) &&
+        exists(/databases/$(database)/documents/cases/$(incoming().caseId)) &&
+        isValidAgentExecution(incoming()) &&
+        incoming().triggeredByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /warehouses/{warehouseId} {
+      allow get: if isValidId(warehouseId) && (
+        resource.data.isPublicAssistancePoint == true || isStaff()
+      );
+      allow list: if resource.data.isPublicAssistancePoint == true || isStaff();
+      allow create: if isStaff() && isValidId(warehouseId) &&
+        isValidWarehouse(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isStaff() && isValidId(warehouseId) &&
+        isValidWarehouse(incoming()) &&
+        incoming().warehouseCode == existing().warehouseCode &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(warehouseId);
+    }
+
+    match /relief_orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        resource.data.isPublicVisible == true ||
+        isStaff() ||
+        (isSignedIn() && resource.data.responsibleUserUid == request.auth.uid)
+      );
+      allow list: if (
+        resource.data.isPublicVisible == true ||
+        isStaff() ||
+        (isSignedIn() && resource.data.responsibleUserUid == request.auth.uid)
+      );
+      allow create: if isStaff() && isValidId(orderId) &&
+        existsAfter(/databases/$(database)/documents/cases/$(incoming().caseId)) &&
+        existsAfter(/databases/$(database)/documents/warehouses/$(incoming().sourceWarehouseId)) &&
+        isValidReliefOrder(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isStaff() && isValidId(orderId) &&
+        isValidReliefOrder(incoming()) &&
+        incoming().orderCode == existing().orderCode &&
+        incoming().caseId == existing().caseId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (!(existing().dispatchStatus in ['DELIVERED', 'CANCELLED']) || isAdmin());
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /campaigns/{campaignId} {
+      allow get: if isValidId(campaignId) && (resource.data.isPublic == true || isStaff());
+      allow list: if resource.data.isPublic == true || isStaff();
+      allow create: if isStaff() && isValidId(campaignId) &&
+        isValidCampaign(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(campaignId) &&
+        isValidCampaign(incoming()) &&
+        incoming().campaignCode == existing().campaignCode &&
+        incoming().updatedAt == request.time && (
+          isStaff() || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['raisedAmountInr', 'updatedAt']) &&
+            incoming().raisedAmountInr > existing().raisedAmountInr &&
+            incoming().raisedAmountInr <= existing().raisedAmountInr + 10000000
+          )
+        );
+      allow delete: if isAdmin() && isValidId(campaignId);
+    }
+
+    match /contributions/{contributionId} {
+      allow get: if isValidId(contributionId) && (
+        isStaff() ||
+        (isSignedIn() && resource.data.donorUid == request.auth.uid)
+      );
+      allow list: if isStaff() || (isSignedIn() && resource.data.donorUid == request.auth.uid);
+      allow create: if isVerified() && isValidId(contributionId) &&
+        exists(/databases/$(database)/documents/campaigns/$(incoming().campaignId)) &&
+        isValidContribution(incoming()) &&
+        incoming().donorUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /volunteers/{opportunityId} {
+      allow get: if isValidId(opportunityId) && (resource.data.isPublic == true || isStaff());
+      allow list: if resource.data.isPublic == true || isStaff();
+      allow create: if isStaff() && isValidId(opportunityId) &&
+        isValidVolunteerOpportunity(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(opportunityId) &&
+        isValidVolunteerOpportunity(incoming()) &&
+        incoming().updatedAt == request.time && (
+          isStaff() || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['slotsFilled', 'updatedAt']) &&
+            incoming().slotsFilled == existing().slotsFilled + 1 &&
+            incoming().slotsFilled <= existing().slotsTotal
+          )
+        );
+      allow delete: if isAdmin() && isValidId(opportunityId);
+    }
+
+    match /volunteer_signups/{signupId} {
+      allow get: if isValidId(signupId) && (
+        isStaff() ||
+        (isSignedIn() && resource.data.userUid == request.auth.uid)
+      );
+      allow list: if isStaff() || (isSignedIn() && resource.data.userUid == request.auth.uid);
+      allow create: if isVerified() && isValidId(signupId) &&
+        exists(/databases/$(database)/documents/volunteers/$(incoming().opportunityId)) &&
+        isValidVolunteerSignup(incoming()) &&
+        incoming().userUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if isAdmin() && isValidId(signupId);
+    }
+  }
+}
