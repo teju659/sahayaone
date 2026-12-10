@@ -138,17 +138,17 @@ export function ReportNeedModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#232b21]/45 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#14261c]/45 flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-label="Submit SAHAYA Case Passport Report"
     >
-      <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
-        <div className="p-6 border-b border-[#e4d3c2] bg-[#f3e6d8] flex items-center justify-between gap-4">
+      <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+        <div className="p-6 border-b border-[#c7d7c8] bg-[#e2ebe2] flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold text-[#232b21]">
+            <h2 className="text-xl font-semibold text-[#14261c]">
               {initialMode === 'supplies' ? 'Request Essential Supplies' : 'Report an Emergency Need'}
             </h2>
-            <p className="text-xs text-[#4f5b4b] mt-1">
+            <p className="text-xs text-[#344d3e] mt-1">
               Creates a unique SAHAYA Case Passport · Contact details remain private to coordinators.
             </p>
           </div>
@@ -156,7 +156,7 @@ export function ReportNeedModal({
             type="button"
             onClick={onClose}
             aria-label="Close report form"
-            className="p-2 text-[#4f5b4b] hover:text-[#232b21] rounded-lg hover:bg-[#e4d3c2]/50"
+            className="p-2 text-[#344d3e] hover:text-[#14261c] rounded-lg hover:bg-[#c7d7c8]/50"
           >
             <X className="w-5 h-5" />
           </button>
@@ -169,14 +169,14 @@ export function ReportNeedModal({
                 {error}
               </div>
             )}
-            <p className="text-sm text-[#4f5b4b] leading-relaxed">
+            <p className="text-sm text-[#344d3e] leading-relaxed">
               Sign in with Google so your Case Passport is linked to your account for live tracking, verification updates, and recipient confirmation.
             </p>
             <button
               type="button"
               disabled={authLoading}
               onClick={handleSignIn}
-              className="px-5 py-2.5 bg-[#4e7a45] text-white text-sm font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50 transition-colors"
+              className="px-5 py-2.5 bg-[#1f5135] text-white text-sm font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50 transition-colors"
             >
               {authLoading ? 'Opening Google Sign-In...' : 'Sign in with Google to Continue'}
             </button>
@@ -191,7 +191,7 @@ export function ReportNeedModal({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="md:col-span-2">
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Short Situation Title
                 </label>
                 <input
@@ -202,12 +202,12 @@ export function ReportNeedModal({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., Drinking water shortage in Ward 6 shelter"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Community / Ward / Camp Name
                 </label>
                 <input
@@ -216,18 +216,18 @@ export function ReportNeedModal({
                   value={communityName}
                   onChange={(e) => setCommunityName(e.target.value)}
                   placeholder="e.g., Ramnagar Relief Camp"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Need Category
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as NeedCategory)}
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -238,7 +238,7 @@ export function ReportNeedModal({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   District / City
                 </label>
                 <input
@@ -247,12 +247,12 @@ export function ReportNeedModal({
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
                   placeholder="e.g., Visakhapatnam"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   State
                 </label>
                 <input
@@ -261,12 +261,12 @@ export function ReportNeedModal({
                   value={state}
                   onChange={(e) => setState(e.target.value)}
                   placeholder="e.g., Andhra Pradesh"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   People Affected
                 </label>
                 <input
@@ -276,12 +276,12 @@ export function ReportNeedModal({
                   required
                   value={peopleAffected}
                   onChange={(e) => setPeopleAffected(Number(e.target.value))}
-                  className="w-full text-sm font-mono tabular-nums bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm font-mono tabular-nums bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Vulnerable Residents (Elderly / Children / Medical)
                 </label>
                 <input
@@ -290,13 +290,13 @@ export function ReportNeedModal({
                   max={1000000}
                   value={vulnerableCount}
                   onChange={(e) => setVulnerableCount(Number(e.target.value))}
-                  className="w-full text-sm font-mono tabular-nums bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full text-sm font-mono tabular-nums bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+              <label className="block text-xs font-medium text-[#344d3e] mb-1">
                 Reported Situation Details
               </label>
               <textarea
@@ -307,19 +307,19 @@ export function ReportNeedModal({
                 value={reportedSituation}
                 onChange={(e) => setReportedSituation(e.target.value)}
                 placeholder="Describe what happened, immediate risks, and road access details if known."
-                className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#4f5b4b]">
+                <label className="text-xs font-medium text-[#344d3e]">
                   Required Supplies
                 </label>
                 <button
                   type="button"
                   onClick={addSupplyLine}
-                  className="text-xs font-medium text-[#4e7a45] hover:text-[#3e6436] flex items-center gap-1"
+                  className="text-xs font-medium text-[#1f5135] hover:text-[#163d27] flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Supply Item</span>
@@ -333,7 +333,7 @@ export function ReportNeedModal({
                     value={item.itemName}
                     onChange={(e) => updateSupplyLine(idx, { itemName: e.target.value })}
                     placeholder="Item name (e.g., Clean Drinking Water Jerrycans)"
-                    className="col-span-6 text-xs bg-white border border-[#d6c0aa] rounded-lg px-3 py-2"
+                    className="col-span-6 text-xs bg-white border border-[#adc2af] rounded-lg px-3 py-2"
                   />
                   <input
                     type="number"
@@ -343,7 +343,7 @@ export function ReportNeedModal({
                     onChange={(e) =>
                       updateSupplyLine(idx, { requestedQty: Number(e.target.value) })
                     }
-                    className="col-span-2 text-xs font-mono tabular-nums bg-white border border-[#d6c0aa] rounded-lg px-2.5 py-2"
+                    className="col-span-2 text-xs font-mono tabular-nums bg-white border border-[#adc2af] rounded-lg px-2.5 py-2"
                   />
                   <input
                     type="text"
@@ -351,13 +351,13 @@ export function ReportNeedModal({
                     value={item.unit}
                     onChange={(e) => updateSupplyLine(idx, { unit: e.target.value })}
                     placeholder="units"
-                    className="col-span-3 text-xs bg-white border border-[#d6c0aa] rounded-lg px-2.5 py-2"
+                    className="col-span-3 text-xs bg-white border border-[#adc2af] rounded-lg px-2.5 py-2"
                   />
                   <button
                     type="button"
                     onClick={() => removeSupplyLine(idx)}
                     aria-label="Remove supply line"
-                    className="col-span-1 p-2 text-[#6e7a69] hover:text-red-700"
+                    className="col-span-1 p-2 text-[#526b5c] hover:text-red-700"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -365,9 +365,9 @@ export function ReportNeedModal({
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#e4d3c2]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#c7d7c8]">
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Supporting Evidence / Local Contact Notes
                 </label>
                 <input
@@ -375,11 +375,11 @@ export function ReportNeedModal({
                   value={evidenceNotes}
                   onChange={(e) => setEvidenceNotes(e.target.value)}
                   placeholder="e.g., Panchayat letter ref or clinic officer name"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Landmark (Publicly Visible)
                 </label>
                 <input
@@ -387,11 +387,11 @@ export function ReportNeedModal({
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="e.g., Near High School Gate"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Private Contact Phone (Coordinators Only)
                 </label>
                 <input
@@ -399,11 +399,11 @@ export function ReportNeedModal({
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
                   placeholder="+91 ..."
-                  className="w-full text-sm font-mono bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2"
+                  className="w-full text-sm font-mono bg-white border border-[#adc2af] rounded-lg px-3.5 py-2"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                <label className="block text-xs font-medium text-[#344d3e] mb-1">
                   Private Exact Street / Drop Point (Coordinators Only)
                 </label>
                 <input
@@ -411,35 +411,35 @@ export function ReportNeedModal({
                   value={exactAddress}
                   onChange={(e) => setExactAddress(e.target.value)}
                   placeholder="Stored securely in isolated contact record"
-                  className="w-full text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2"
+                  className="w-full text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#4f5b4b]">
+            <label className="flex items-center gap-2 text-xs text-[#344d3e]">
               <input
                 type="checkbox"
                 checked={isPublicVisible}
                 onChange={(e) => setIsPublicVisible(e.target.checked)}
-                className="rounded border-[#d6c0aa] accent-[#4e7a45]"
+                className="rounded border-[#adc2af] accent-[#1f5135]"
               />
               <span>
                 Allow Case ID lookup on public Community Tracker (no private phone or street address is ever shown publicly)
               </span>
             </label>
 
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#e4d3c2]">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#c7d7c8]">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-[#4f5b4b] hover:text-[#232b21]"
+                className="px-4 py-2 text-sm font-medium text-[#344d3e] hover:text-[#14261c]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2.5 bg-[#4e7a45] text-white text-sm font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50 transition-colors"
+                className="px-5 py-2.5 bg-[#1f5135] text-white text-sm font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50 transition-colors"
               >
                 {submitting ? 'Creating Case Passport...' : 'Create Case Passport'}
               </button>

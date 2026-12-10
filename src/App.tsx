@@ -122,26 +122,26 @@ function SahayaAppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf1e8] text-[#232b21] flex flex-col">
+    <div className="min-h-screen bg-[#eef3ee] text-[#14261c] flex flex-col">
       {/* Top Bar Contract: Exactly 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-30 bg-[#fffbf7] border-b border-[#e4d3c2]">
+      <header className="sticky top-0 z-30 bg-[#f8faf7] border-b border-[#c7d7c8]">
         <div className="max-w-[1320px] mx-auto px-6 py-4 flex items-center justify-between gap-8">
           {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
             onClick={() => setActiveView('community')}
-            className="text-lg font-bold tracking-tight text-[#232b21] font-display whitespace-nowrap shrink-0"
+            className="text-lg font-bold tracking-tight text-[#14261c] font-display whitespace-nowrap shrink-0"
           >
             SAHAYA ONE
           </button>
 
           {/* Zone 2: 4 concise single-line text navigation links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#4f5b4b]">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#344d3e]">
             <button
               type="button"
               onClick={() => setActiveView('community')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#232b21] ${
-                activeView === 'community' ? 'text-[#4e7a45] font-semibold underline underline-offset-8' : ''
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#14261c] ${
+                activeView === 'community' ? 'text-[#1f5135] font-semibold underline underline-offset-8' : ''
               }`}
             >
               {strings.navCommunity}
@@ -149,8 +149,8 @@ function SahayaAppContent() {
             <button
               type="button"
               onClick={() => setActiveView('operations')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#232b21] ${
-                activeView === 'operations' ? 'text-[#4e7a45] font-semibold underline underline-offset-8' : ''
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#14261c] ${
+                activeView === 'operations' ? 'text-[#1f5135] font-semibold underline underline-offset-8' : ''
               }`}
             >
               {strings.navOperations}
@@ -158,8 +158,8 @@ function SahayaAppContent() {
             <button
               type="button"
               onClick={() => setActiveView('passport')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#232b21] ${
-                activeView === 'passport' ? 'text-[#4e7a45] font-semibold underline underline-offset-8' : ''
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#14261c] ${
+                activeView === 'passport' ? 'text-[#1f5135] font-semibold underline underline-offset-8' : ''
               }`}
             >
               {strings.navPassports}
@@ -167,8 +167,8 @@ function SahayaAppContent() {
             <button
               type="button"
               onClick={() => setActiveView('orders')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#232b21] ${
-                activeView === 'orders' ? 'text-[#4e7a45] font-semibold underline underline-offset-8' : ''
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#14261c] ${
+                activeView === 'orders' ? 'text-[#1f5135] font-semibold underline underline-offset-8' : ''
               }`}
             >
               {strings.navOrders}
@@ -181,7 +181,7 @@ function SahayaAppContent() {
               <button
                 type="button"
                 onClick={() => setReportModal({ open: true, mode: 'emergency' })}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#4e7a45] rounded-lg hover:bg-[#3e6436] transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold text-white bg-[#1f5135] rounded-lg hover:bg-[#163d27] transition-colors whitespace-nowrap shrink-0"
               >
                 {strings.reportEmergency}
               </button>
@@ -200,7 +200,7 @@ function SahayaAppContent() {
                     setAuthBusy(false);
                   }
                 }}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#232b21] rounded-lg hover:bg-[#344031] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold text-white bg-[#14261c] rounded-lg hover:bg-[#203b2c] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
               >
                 {authBusy ? 'Signing in...' : strings.signInAction}
               </button>
@@ -210,8 +210,8 @@ function SahayaAppContent() {
       </header>
 
       {/* Secondary Mobile Nav + Account Context Strip (outside Top Bar) */}
-      <div className="bg-[#f3e6d8] border-b border-[#e4d3c2]">
-        <div className="max-w-[1320px] mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4f5b4b]">
+      <div className="bg-[#e2ebe2] border-b border-[#c7d7c8]">
+        <div className="max-w-[1320px] mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-3 text-xs text-[#344d3e]">
           <div className="flex md:hidden items-center gap-4 overflow-x-auto">
             <button type="button" onClick={() => setActiveView('community')} className="whitespace-nowrap font-medium">
               {strings.navCommunity}
@@ -241,7 +241,7 @@ function SahayaAppContent() {
             <button
               type="button"
               onClick={() => setPipOpen(true)}
-              className="font-semibold text-[#4e7a45] hover:underline whitespace-nowrap"
+              className="font-semibold text-[#1f5135] hover:underline whitespace-nowrap"
             >
               {strings.askPip}
             </button>
@@ -249,7 +249,7 @@ function SahayaAppContent() {
               <button
                 type="button"
                 onClick={() => signOutUser()}
-                className="text-[#4f5b4b] hover:text-[#232b21] whitespace-nowrap"
+                className="text-[#344d3e] hover:text-[#14261c] whitespace-nowrap"
               >
                 {strings.signOutAction}
               </button>
@@ -277,8 +277,8 @@ function SahayaAppContent() {
 
         {loadingData && cases.length === 0 ? (
           <div className="max-w-[1200px] mx-auto px-6 py-16 space-y-4">
-            <div className="h-8 w-64 bg-[#e4d3c2] rounded" />
-            <div className="h-48 w-full bg-[#e4d3c2] rounded-xl" />
+            <div className="h-8 w-64 bg-[#c7d7c8] rounded" />
+            <div className="h-48 w-full bg-[#c7d7c8] rounded-xl" />
           </div>
         ) : (
           <>
@@ -349,16 +349,16 @@ function SahayaAppContent() {
                 />
               ) : (
                 <div className="max-w-[900px] mx-auto px-6 py-16 text-center space-y-4">
-                  <h2 className="text-xl font-semibold text-[#232b21]">
+                  <h2 className="text-xl font-semibold text-[#14261c]">
                     No Case Passport Selected Yet
                   </h2>
-                  <p className="text-sm text-[#4f5b4b]">
+                  <p className="text-sm text-[#344d3e]">
                     Report a new emergency or load the simulated scenario from Operations Command Centre to inspect a full Case Passport.
                   </p>
                   <button
                     type="button"
                     onClick={() => setReportModal({ open: true, mode: 'emergency' })}
-                    className="px-5 py-2.5 bg-[#4e7a45] text-white text-sm font-medium rounded-lg hover:bg-[#3e6436]"
+                    className="px-5 py-2.5 bg-[#1f5135] text-white text-sm font-medium rounded-lg hover:bg-[#163d27]"
                   >
                     {strings.reportEmergency}
                   </button>
@@ -389,8 +389,8 @@ function SahayaAppContent() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="bg-[#fffbf7] border-t border-[#e4d3c2] mt-12">
-        <div className="max-w-[1320px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#6e7a69]">
+      <footer className="bg-[#f8faf7] border-t border-[#c7d7c8] mt-12">
+        <div className="max-w-[1320px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#526b5c]">
           <p>SAHAYA ONE · Every Need Has a Next Step · Proof-to-Action Humanitarian Operating System</p>
           <p>Demo QR Mode Active (No Real Money Processed) · Cloud Run Ready</p>
         </div>

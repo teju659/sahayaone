@@ -147,12 +147,12 @@ export function OperationsCommandCentre({
   return (
     <div className="max-w-[1320px] mx-auto px-6 py-8 space-y-8">
       {/* Header & Role Context */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e4d3c2] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#c7d7c8] pb-5">
         <div>
-          <p className="text-xs font-medium text-[#6e7a69]">
+          <p className="text-xs font-medium text-[#526b5c]">
             Operations Command Centre · Real-Time Case & Supply Overview
           </p>
-          <h1 className="text-3xl font-bold text-[#232b21] mt-1">
+          <h1 className="text-3xl font-bold text-[#14261c] mt-1">
             Humanitarian Operations & Triage
           </h1>
         </div>
@@ -162,16 +162,16 @@ export function OperationsCommandCentre({
               type="button"
               disabled={seeding}
               onClick={handleSeedDemo}
-              className="px-3.5 py-2 bg-[#fffbf7] border border-[#d6c0aa] text-[#232b21] text-xs font-medium rounded-lg hover:border-[#4e7a45] hover:bg-[#f3e6d8] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 bg-[#f8faf7] border border-[#adc2af] text-[#14261c] text-xs font-medium rounded-lg hover:border-[#1f5135] hover:bg-[#e2ebe2] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
-              <Database className="w-3.5 h-3.5 text-[#4e7a45]" />
+              <Database className="w-3.5 h-3.5 text-[#1f5135]" />
               <span>{seeding ? 'Populating Scenario...' : 'Load Simulated Scenario'}</span>
             </button>
           )}
           <button
             type="button"
             onClick={onOpenReliefOrders}
-            className="px-4 py-2 bg-[#232b21] text-white text-xs font-medium rounded-lg hover:bg-[#344031] transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 bg-[#14261c] text-white text-xs font-medium rounded-lg hover:bg-[#203b2c] transition-colors whitespace-nowrap shrink-0"
           >
             Manage Relief Orders ({orders.length})
           </button>
@@ -185,47 +185,47 @@ export function OperationsCommandCentre({
       )}
 
       {!isStaff && (
-        <div className="bg-[#e5f0dc] border border-[#c7dcba] rounded-xl p-4 text-xs text-[#233b1e]">
+        <div className="bg-[#d4e2d5] border border-[#a8c3aa] rounded-xl p-4 text-xs text-[#173222]">
           Viewing in public read mode. Sign in with an authorised coordinator/admin account to verify reports, trigger AI swarm runs, or approve relief dispatches.
         </div>
       )}
 
       {/* Operational KPI Grid — Strict tabular figures */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-4 space-y-1">
-          <p className="text-xs text-[#6e7a69]">Active Unresolved Cases</p>
-          <p className="text-2xl font-bold font-mono tabular-nums text-[#232b21]">
+        <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-4 space-y-1">
+          <p className="text-xs text-[#526b5c]">Active Unresolved Cases</p>
+          <p className="text-2xl font-bold font-mono tabular-nums text-[#14261c]">
             {metrics.activeCount}
           </p>
-          <p className="text-xs text-[#6e7a69]">
+          <p className="text-xs text-[#526b5c]">
             {metrics.highPriorityCount} Critical / High priority
           </p>
         </div>
 
-        <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-4 space-y-1">
-          <p className="text-xs text-[#6e7a69]">Awaiting Human Verification</p>
+        <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-4 space-y-1">
+          <p className="text-xs text-[#526b5c]">Awaiting Human Verification</p>
           <p className="text-2xl font-bold font-mono tabular-nums text-amber-800">
             {metrics.awaitingVerificationCount}
           </p>
-          <p className="text-xs text-[#6e7a69]">Evidence confirmation required</p>
+          <p className="text-xs text-[#526b5c]">Evidence confirmation required</p>
         </div>
 
-        <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-4 space-y-1">
-          <p className="text-xs text-[#6e7a69]">Active Relief Orders</p>
-          <p className="text-2xl font-bold font-mono tabular-nums text-[#4e7a45]">
+        <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-4 space-y-1">
+          <p className="text-xs text-[#526b5c]">Active Relief Orders</p>
+          <p className="text-2xl font-bold font-mono tabular-nums text-[#1f5135]">
             {metrics.activeOrdersCount}
           </p>
-          <p className="text-xs text-[#6e7a69] font-mono tabular-nums">
+          <p className="text-xs text-[#526b5c] font-mono tabular-nums">
             {metrics.pendingApprovalsCount} pending approval · {metrics.delayedOrdersCount} delayed
           </p>
         </div>
 
-        <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-4 space-y-1">
-          <p className="text-xs text-[#6e7a69]">Outstanding Shortage Lines</p>
+        <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-4 space-y-1">
+          <p className="text-xs text-[#526b5c]">Outstanding Shortage Lines</p>
           <p className="text-2xl font-bold font-mono tabular-nums text-red-700">
             {metrics.shortageLinesCount}
           </p>
-          <p className="text-xs text-[#6e7a69] font-mono tabular-nums">
+          <p className="text-xs text-[#526b5c] font-mono tabular-nums">
             ₹{metrics.totalCampaignInr.toLocaleString('en-IN')} demo pledged
           </p>
         </div>
@@ -233,10 +233,10 @@ export function OperationsCommandCentre({
 
       {/* Operational Alerts & Geographic Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#efe1d3] pb-3">
-            <h2 className="text-base font-semibold text-[#232b21]">Operational Alerts</h2>
-            <span className="text-xs font-mono tabular-nums text-[#6e7a69]">
+        <div className="lg:col-span-5 bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#dce7dd] pb-3">
+            <h2 className="text-base font-semibold text-[#14261c]">Operational Alerts</h2>
+            <span className="text-xs font-mono tabular-nums text-[#526b5c]">
               {metrics.awaitingVerificationCount + metrics.delayedOrdersCount} items
             </span>
           </div>
@@ -249,14 +249,14 @@ export function OperationsCommandCentre({
                   key={c.id}
                   type="button"
                   onClick={() => onSelectCase(c.id)}
-                  className="w-full text-left p-3 rounded-lg border border-[#e4d3c2] hover:border-[#4e7a45] hover:bg-[#f3e6d8]/50 transition-colors flex items-start justify-between gap-3"
+                  className="w-full text-left p-3 rounded-lg border border-[#c7d7c8] hover:border-[#1f5135] hover:bg-[#e2ebe2]/50 transition-colors flex items-start justify-between gap-3"
                 >
                   <div className="space-y-0.5 min-w-0">
                     <p className="text-xs font-mono text-red-700">
                       {c.caseCode} · {c.priority} · {c.evidenceStatus}
                     </p>
-                    <p className="text-xs font-medium text-[#232b21] truncate">{c.title}</p>
-                    <p className="text-xs text-[#6e7a69] truncate">
+                    <p className="text-xs font-medium text-[#14261c] truncate">{c.title}</p>
+                    <p className="text-xs text-[#526b5c] truncate">
                       Next: {c.nextPendingStep || 'Coordinator review'}
                     </p>
                   </div>
@@ -264,19 +264,19 @@ export function OperationsCommandCentre({
                 </button>
               ))}
             {cases.length === 0 && (
-              <p className="text-xs text-[#6e7a69]">
+              <p className="text-xs text-[#526b5c]">
                 No active operational alerts. Load the simulated scenario or report a case to begin.
               </p>
             )}
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#efe1d3] pb-3">
-            <h2 className="text-base font-semibold text-[#232b21]">
+        <div className="lg:col-span-7 bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#dce7dd] pb-3">
+            <h2 className="text-base font-semibold text-[#14261c]">
               Warehouse Availability & Geographic Hubs
             </h2>
-            <span className="text-xs font-mono tabular-nums text-[#6e7a69]">
+            <span className="text-xs font-mono tabular-nums text-[#526b5c]">
               {warehouses.length} hubs
             </span>
           </div>
@@ -286,21 +286,21 @@ export function OperationsCommandCentre({
               const avail = wh.items.reduce((a, b) => a + b.availableQty, 0);
               const resv = wh.items.reduce((a, b) => a + b.reservedQty, 0);
               return (
-                <div key={wh.id} className="bg-[#faf1e8]/60 border border-[#e4d3c2] rounded-lg p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono text-[#6e7a69]">
+                <div key={wh.id} className="bg-[#eef3ee]/70 border border-[#c7d7c8] rounded-lg p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#526b5c]">
                     <span>{wh.warehouseCode}</span>
-                    <WarehouseIcon className="w-3.5 h-3.5 text-[#4e7a45]" />
+                    <WarehouseIcon className="w-3.5 h-3.5 text-[#1f5135]" />
                   </div>
-                  <p className="text-xs font-semibold text-[#232b21] leading-snug">{wh.name}</p>
-                  <p className="text-xs text-[#4f5b4b] flex items-center gap-1">
+                  <p className="text-xs font-semibold text-[#14261c] leading-snug">{wh.name}</p>
+                  <p className="text-xs text-[#344d3e] flex items-center gap-1">
                     <MapPin className="w-3 h-3 shrink-0" />
                     <span>
                       {wh.city}, {wh.state}
                     </span>
                   </p>
-                  <div className="pt-2 border-t border-[#efe1d3] flex justify-between text-xs font-mono tabular-nums">
-                    <span className="text-[#355a2e] font-medium">{avail - resv} free</span>
-                    <span className="text-[#6e7a69]">{resv} reserved</span>
+                  <div className="pt-2 border-t border-[#dce7dd] flex justify-between text-xs font-mono tabular-nums">
+                    <span className="text-[#2b6644] font-medium">{avail - resv} free</span>
+                    <span className="text-[#526b5c]">{resv} reserved</span>
                   </div>
                 </div>
               );
@@ -310,22 +310,22 @@ export function OperationsCommandCentre({
       </div>
 
       {/* Case Registry Table with Filters */}
-      <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl overflow-hidden">
-        <div className="p-5 border-b border-[#e4d3c2] flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl overflow-hidden">
+        <div className="p-5 border-b border-[#c7d7c8] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-[#4e7a45]" />
-            <h2 className="text-base font-semibold text-[#232b21]">Active Case Passports</h2>
+            <Filter className="w-4 h-4 text-[#1f5135]" />
+            <h2 className="text-base font-semibold text-[#14261c]">Active Case Passports</h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#6e7a69] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#526b5c] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search ID, location, title..."
-                className="text-xs bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg pl-8 pr-3 py-1.5 w-56 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                className="text-xs bg-white text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg pl-8 pr-3 py-1.5 w-56 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
               />
             </div>
 
@@ -333,7 +333,7 @@ export function OperationsCommandCentre({
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'ALL' | CaseStatus)}
-              className="text-xs border border-[#d6c0aa] rounded-lg px-2.5 py-1.5 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+              className="text-xs border border-[#adc2af] rounded-lg px-2.5 py-1.5 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
             >
               {STATUS_FILTERS.map((s) => (
                 <option key={s} value={s}>
@@ -346,7 +346,7 @@ export function OperationsCommandCentre({
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'ALL' | NeedCategory)}
-              className="text-xs border border-[#d6c0aa] rounded-lg px-2.5 py-1.5 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+              className="text-xs border border-[#adc2af] rounded-lg px-2.5 py-1.5 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
             >
               {CATEGORY_FILTERS.map((cat) => (
                 <option key={cat} value={cat}>
@@ -359,7 +359,7 @@ export function OperationsCommandCentre({
               aria-label="Filter by date window"
               value={dateWindow}
               onChange={(e) => setDateWindow(e.target.value as 'ALL' | 'TODAY' | '7D')}
-              className="text-xs border border-[#d6c0aa] rounded-lg px-2.5 py-1.5 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+              className="text-xs border border-[#adc2af] rounded-lg px-2.5 py-1.5 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
             >
               <option value="ALL">All Dates</option>
               <option value="TODAY">Last 24h</option>
@@ -371,7 +371,7 @@ export function OperationsCommandCentre({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#e4d3c2] bg-[#f3e6d8] text-xs font-medium text-[#4f5b4b]">
+              <tr className="border-b border-[#c7d7c8] bg-[#e2ebe2] text-xs font-medium text-[#344d3e]">
                 <th className="py-3 px-4">Case ID</th>
                 <th className="py-3 px-4">Title & Community</th>
                 <th className="py-3 px-4">Category</th>
@@ -382,23 +382,23 @@ export function OperationsCommandCentre({
                 <th className="py-3 px-4 text-right">Passport</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#efe1d3] text-xs">
+            <tbody className="divide-y divide-[#dce7dd] text-xs">
               {filteredCases.map((c) => (
-                <tr key={c.id} className="hover:bg-[#f3e6d8]/50 transition-colors">
-                  <td className="py-3 px-4 font-mono tabular-nums text-[#232b21] whitespace-nowrap">
+                <tr key={c.id} className="hover:bg-[#e2ebe2]/50 transition-colors">
+                  <td className="py-3 px-4 font-mono tabular-nums text-[#14261c] whitespace-nowrap">
                     {c.caseCode}
                     {c.isSimulated && (
-                      <span className="block text-[11px] text-[#6e7a69] font-sans">Simulated</span>
+                      <span className="block text-[11px] text-[#526b5c] font-sans">Simulated</span>
                     )}
                   </td>
                   <td className="py-3 px-4 max-w-xs">
-                    <p className="font-medium text-[#232b21] truncate">{c.title}</p>
-                    <p className="text-[#6e7a69] truncate">
+                    <p className="font-medium text-[#14261c] truncate">{c.title}</p>
+                    <p className="text-[#526b5c] truncate">
                       {c.communityName} · {c.location.district}, {c.location.state}
                     </p>
                   </td>
-                  <td className="py-3 px-4 text-[#4f5b4b] whitespace-nowrap">{c.category}</td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#232b21]">
+                  <td className="py-3 px-4 text-[#344d3e] whitespace-nowrap">{c.category}</td>
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#14261c]">
                     {c.peopleAffected}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap font-medium">
@@ -408,21 +408,21 @@ export function OperationsCommandCentre({
                           ? 'text-red-700'
                           : c.priority === 'HIGH'
                           ? 'text-amber-800'
-                          : 'text-[#4f5b4b]'
+                          : 'text-[#344d3e]'
                       }
                     >
                       {c.priority}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-[#4f5b4b] whitespace-nowrap">{c.evidenceStatus}</td>
-                  <td className="py-3 px-4 font-semibold text-[#232b21] whitespace-nowrap">
+                  <td className="py-3 px-4 text-[#344d3e] whitespace-nowrap">{c.evidenceStatus}</td>
+                  <td className="py-3 px-4 font-semibold text-[#14261c] whitespace-nowrap">
                     {c.status}
                   </td>
                   <td className="py-3 px-4 text-right whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => onSelectCase(c.id)}
-                      className="inline-flex items-center gap-1 text-[#4e7a45] hover:text-[#355a2e] font-medium"
+                      className="inline-flex items-center gap-1 text-[#1f5135] hover:text-[#163d27] font-medium"
                     >
                       <span>Open</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -432,7 +432,7 @@ export function OperationsCommandCentre({
               ))}
               {filteredCases.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-[#6e7a69]">
+                  <td colSpan={8} className="py-8 text-center text-[#526b5c]">
                     No cases match the current filters.
                   </td>
                 </tr>

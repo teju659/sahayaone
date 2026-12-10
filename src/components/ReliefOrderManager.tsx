@@ -117,19 +117,19 @@ export function ReliefOrderManager({
 
   return (
     <div className="max-w-[1320px] mx-auto px-6 py-8 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e4d3c2] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#c7d7c8] pb-5">
         <div>
-          <p className="text-xs font-medium text-[#6e7a69]">
+          <p className="text-xs font-medium text-[#526b5c]">
             Supply Chain Logistics · Synchronised with Warehouse Stock & Case Passports
           </p>
-          <h1 className="text-3xl font-bold text-[#232b21] mt-1">Relief Order Management</h1>
+          <h1 className="text-3xl font-bold text-[#14261c] mt-1">Relief Order Management</h1>
         </div>
         <div className="flex items-center gap-3">
           <select
             aria-label="Filter relief orders by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'ALL' | ReliefOrderDispatchStatus)}
-            className="text-xs border border-[#d6c0aa] rounded-lg px-3 py-2 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+            className="text-xs border border-[#adc2af] rounded-lg px-3 py-2 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
           >
             <option value="ALL">All Dispatch Statuses</option>
             <option value="PENDING_REVIEW">Pending Review</option>
@@ -146,7 +146,7 @@ export function ReliefOrderManager({
             <button
               type="button"
               onClick={() => setShowCreateForm(!showCreateForm)}
-              className="px-4 py-2 bg-[#4e7a45] text-white text-xs font-semibold rounded-lg hover:bg-[#3e6436] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-4 py-2 bg-[#1f5135] text-white text-xs font-semibold rounded-lg hover:bg-[#163d27] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>New Relief Order</span>
@@ -164,16 +164,16 @@ export function ReliefOrderManager({
       {showCreateForm && isStaff && (
         <form
           onSubmit={handleCreateOrder}
-          className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4"
+          className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4"
         >
-          <h2 className="text-base font-semibold text-[#232b21]">Create New Relief Order</h2>
+          <h2 className="text-base font-semibold text-[#14261c]">Create New Relief Order</h2>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 text-xs">
             <div className="md:col-span-2">
-              <label className="block font-medium text-[#4f5b4b] mb-1">Linked Case Passport</label>
+              <label className="block font-medium text-[#344d3e] mb-1">Linked Case Passport</label>
               <select
                 value={selectedCaseId}
                 onChange={(e) => setSelectedCaseId(e.target.value)}
-                className="w-full border border-[#d6c0aa] rounded-lg px-3 py-2 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                className="w-full border border-[#adc2af] rounded-lg px-3 py-2 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
               >
                 {cases.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -183,11 +183,11 @@ export function ReliefOrderManager({
               </select>
             </div>
             <div>
-              <label className="block font-medium text-[#4f5b4b] mb-1">Source Warehouse</label>
+              <label className="block font-medium text-[#344d3e] mb-1">Source Warehouse</label>
               <select
                 value={selectedWarehouseId}
                 onChange={(e) => setSelectedWarehouseId(e.target.value)}
-                className="w-full border border-[#d6c0aa] rounded-lg px-3 py-2 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                className="w-full border border-[#adc2af] rounded-lg px-3 py-2 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
               >
                 {warehouses.map((w) => (
                   <option key={w.id} value={w.id}>
@@ -197,35 +197,35 @@ export function ReliefOrderManager({
               </select>
             </div>
             <div>
-              <label className="block font-medium text-[#4f5b4b] mb-1">Supply Item</label>
+              <label className="block font-medium text-[#344d3e] mb-1">Supply Item</label>
               <input
                 type="text"
                 required
                 value={customItemName}
                 onChange={(e) => setCustomItemName(e.target.value)}
-                className="w-full bg-[#fffbf7] text-[#232b21] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                className="w-full bg-white text-[#14261c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block font-medium text-[#4f5b4b] mb-1">Qty</label>
+                <label className="block font-medium text-[#344d3e] mb-1">Qty</label>
                 <input
                   type="number"
                   min={1}
                   required
                   value={customQty}
                   onChange={(e) => setCustomQty(Number(e.target.value))}
-                  className="w-full font-mono tabular-nums bg-[#fffbf7] text-[#232b21] border border-[#d6c0aa] rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full font-mono tabular-nums bg-white text-[#14261c] border border-[#adc2af] rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
               <div>
-                <label className="block font-medium text-[#4f5b4b] mb-1">Unit</label>
+                <label className="block font-medium text-[#344d3e] mb-1">Unit</label>
                 <input
                   type="text"
                   required
                   value={customUnit}
                   onChange={(e) => setCustomUnit(e.target.value)}
-                  className="w-full bg-[#fffbf7] text-[#232b21] border border-[#d6c0aa] rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                  className="w-full bg-white text-[#14261c] border border-[#adc2af] rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                 />
               </div>
             </div>
@@ -234,14 +234,14 @@ export function ReliefOrderManager({
             <button
               type="button"
               onClick={() => setShowCreateForm(false)}
-              className="px-4 py-2 text-xs text-[#4f5b4b]"
+              className="px-4 py-2 text-xs text-[#344d3e]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busyId === 'create'}
-              className="px-4 py-2 bg-[#4e7a45] text-white text-xs font-medium rounded-lg hover:bg-[#3e6436]"
+              className="px-4 py-2 bg-[#1f5135] text-white text-xs font-medium rounded-lg hover:bg-[#163d27]"
             >
               {busyId === 'create' ? 'Creating...' : 'Create Order'}
             </button>
@@ -254,39 +254,39 @@ export function ReliefOrderManager({
         {filteredOrders.map((ord) => (
           <div
             key={ord.id}
-            className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4"
+            className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4"
           >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#efe1d3] pb-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#dce7dd] pb-4">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6e7a69]">
-                  <span className="font-semibold text-[#232b21]">{ord.orderCode}</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#526b5c]">
+                  <span className="font-semibold text-[#14261c]">{ord.orderCode}</span>
                   <span>·</span>
                   <button
                     type="button"
                     onClick={() => onSelectCase(ord.caseId)}
-                    className="text-[#4e7a45] hover:underline font-medium"
+                    className="text-[#1f5135] hover:underline font-medium"
                   >
                     Case {ord.caseCode}
                   </button>
                   <span>·</span>
                   <span>{ord.dispatchStatus}</span>
                 </div>
-                <p className="text-sm font-semibold text-[#232b21]">
+                <p className="text-sm font-semibold text-[#14261c]">
                   {ord.sourceWarehouseName} → {ord.destination}
                 </p>
               </div>
               <div className="text-xs md:text-right">
-                <p className="text-[#6e7a69]">Coordinator: {ord.assignedCoordinatorName || ord.responsibleUserName}</p>
-                <p className="font-medium text-[#232b21]">{ord.deliveryStatus}</p>
+                <p className="text-[#526b5c]">Coordinator: {ord.assignedCoordinatorName || ord.responsibleUserName}</p>
+                <p className="font-medium text-[#14261c]">{ord.deliveryStatus}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <p className="font-medium text-[#4f5b4b] mb-1">Requested & Approved Supplies</p>
+                <p className="font-medium text-[#344d3e] mb-1">Requested & Approved Supplies</p>
                 <div className="space-y-1">
                   {ord.requestedSupplies.map((line, i) => (
-                    <div key={i} className="flex justify-between text-[#232b21] bg-[#f3e6d8] px-3 py-1.5 rounded">
+                    <div key={i} className="flex justify-between text-[#14261c] bg-[#e2ebe2] px-3 py-1.5 rounded">
                       <span>{line.itemName}</span>
                       <span className="font-mono tabular-nums">
                         {line.quantity} {line.unit}
@@ -298,7 +298,7 @@ export function ReliefOrderManager({
 
               <div className="space-y-2">
                 {ord.completionEvidence && (
-                  <div className="p-3 bg-[#e5f0dc] border border-[#bbd5a9] rounded-lg text-[#233b1e]">
+                  <div className="p-3 bg-[#d4e2d5] border border-[#a8c3aa] rounded-lg text-[#173222]">
                     <span className="font-semibold">Completion Evidence: </span>
                     {ord.completionEvidence}
                   </div>
@@ -318,7 +318,7 @@ export function ReliefOrderManager({
                           type="button"
                           disabled={busyId === ord.id}
                           onClick={() => runOrderTransition(ord, 'APPROVED')}
-                          className="px-3 py-1.5 bg-[#4e7a45] text-white rounded-lg font-medium hover:bg-[#3e6436]"
+                          className="px-3 py-1.5 bg-[#1f5135] text-white rounded-lg font-medium hover:bg-[#163d27]"
                         >
                           Approve
                         </button>
@@ -326,7 +326,7 @@ export function ReliefOrderManager({
                           type="button"
                           disabled={busyId === ord.id}
                           onClick={() => runOrderTransition(ord, 'REJECTED')}
-                          className="px-3 py-1.5 bg-[#fffbf7] border border-[#d6c0aa] text-red-700 rounded-lg font-medium hover:border-red-300"
+                          className="px-3 py-1.5 bg-[#f8faf7] border border-[#adc2af] text-red-700 rounded-lg font-medium hover:border-red-300"
                         >
                           Reject
                         </button>
@@ -338,7 +338,7 @@ export function ReliefOrderManager({
                         type="button"
                         disabled={busyId === ord.id}
                         onClick={() => runOrderTransition(ord, 'DISPATCHED')}
-                        className="px-3 py-1.5 bg-[#232b21] text-white rounded-lg font-medium hover:bg-[#344031] inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 bg-[#14261c] text-white rounded-lg font-medium hover:bg-[#203b2c] inline-flex items-center gap-1.5"
                       >
                         <Truck className="w-3.5 h-3.5" />
                         <span>Dispatch Vehicle</span>
@@ -350,7 +350,7 @@ export function ReliefOrderManager({
                         type="button"
                         disabled={busyId === ord.id}
                         onClick={() => runOrderTransition(ord, 'IN_TRANSIT')}
-                        className="px-3 py-1.5 bg-[#fffbf7] border border-[#d6c0aa] text-[#232b21] rounded-lg font-medium hover:border-[#4e7a45]"
+                        className="px-3 py-1.5 bg-[#f8faf7] border border-[#adc2af] text-[#14261c] rounded-lg font-medium hover:border-[#1f5135]"
                       >
                         Mark In Transit
                       </button>
@@ -375,7 +375,7 @@ export function ReliefOrderManager({
                           setEvidenceModal({ order: ord, mode: 'DELIVERED' });
                           setModalText('');
                         }}
-                        className="px-3 py-1.5 bg-[#4e7a45] text-white rounded-lg font-medium hover:bg-[#3e6436] inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 bg-[#1f5135] text-white rounded-lg font-medium hover:bg-[#163d27] inline-flex items-center gap-1.5"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Complete with Evidence</span>
@@ -389,7 +389,7 @@ export function ReliefOrderManager({
                         setEvidenceModal({ order: ord, mode: 'CANCELLED' });
                         setModalText('');
                       }}
-                      className="px-3 py-1.5 bg-[#fffbf7] border border-[#d6c0aa] text-[#4f5b4b] rounded-lg font-medium hover:border-[#4e7a45] inline-flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-[#f8faf7] border border-[#adc2af] text-[#344d3e] rounded-lg font-medium hover:border-[#1f5135] inline-flex items-center gap-1.5"
                     >
                       <XCircle className="w-3.5 h-3.5" />
                       <span>Cancel</span>
@@ -402,21 +402,21 @@ export function ReliefOrderManager({
         ))}
 
         {filteredOrders.length === 0 && (
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-10 text-center text-sm text-[#6e7a69]">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-10 text-center text-sm text-[#526b5c]">
             No relief orders found for this filter.
           </div>
         )}
       </div>
 
       {evidenceModal && (
-        <div className="fixed inset-0 z-50 bg-[#232b21]/45 flex items-center justify-center p-4">
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl w-full max-w-md p-6 space-y-4">
-            <h3 className="text-base font-semibold text-[#232b21]">
+        <div className="fixed inset-0 z-50 bg-[#14261c]/45 flex items-center justify-center p-4">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl w-full max-w-md p-6 space-y-4">
+            <h3 className="text-base font-semibold text-[#14261c]">
               {evidenceModal.mode === 'DELIVERED'
                 ? `Complete Order ${evidenceModal.order.orderCode} with Evidence`
                 : `Cancel Order ${evidenceModal.order.orderCode}`}
             </h3>
-            <p className="text-xs text-[#4f5b4b]">
+            <p className="text-xs text-[#344d3e]">
               {evidenceModal.mode === 'DELIVERED'
                 ? 'Enter delivery manifest reference, recipient sign-off name, and delivered quantities.'
                 : 'Provide a clear operational reason for cancelling this relief order.'}
@@ -431,13 +431,13 @@ export function ReliefOrderManager({
                   ? 'e.g., Signed receipt #204 by Camp Officer, 120 blankets delivered intact'
                   : 'e.g., Bridge flooded, rerouting order from alternate depot'
               }
-              className="w-full text-sm bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+              className="w-full text-sm bg-white text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setEvidenceModal(null)}
-                className="px-4 py-2 text-xs text-[#4f5b4b]"
+                className="px-4 py-2 text-xs text-[#344d3e]"
               >
                 Back
               </button>
@@ -453,7 +453,7 @@ export function ReliefOrderManager({
                       : { cancellationReason: modalText }
                   )
                 }
-                className="px-4 py-2 bg-[#4e7a45] text-white text-xs font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50"
+                className="px-4 py-2 bg-[#1f5135] text-white text-xs font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50"
               >
                 Confirm
               </button>

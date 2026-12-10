@@ -232,18 +232,18 @@ export function CasePassportWorkspace({
   return (
     <div className="max-w-[1320px] mx-auto px-6 py-8 space-y-8">
       {/* Top Passport Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e4d3c2] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#c7d7c8] pb-5">
         <div className="space-y-1.5">
           <button
             type="button"
             onClick={onBack}
-            className="text-xs font-medium text-[#4f5b4b] hover:text-[#232b21] inline-flex items-center gap-1.5"
+            className="text-xs font-medium text-[#344d3e] hover:text-[#14261c] inline-flex items-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back</span>
           </button>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6e7a69]">
-            <span className="font-semibold text-[#232b21]">{targetCase.caseCode}</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#526b5c]">
+            <span className="font-semibold text-[#14261c]">{targetCase.caseCode}</span>
             <span>·</span>
             <span>{targetCase.category}</span>
             <span>·</span>
@@ -257,7 +257,7 @@ export function CasePassportWorkspace({
               </>
             )}
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-[#232b21]">{targetCase.title}</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-[#14261c]">{targetCase.title}</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -266,7 +266,7 @@ export function CasePassportWorkspace({
               type="button"
               disabled={runningSwarm}
               onClick={handleRunSwarm}
-              className="px-4 py-2.5 bg-[#4e7a45] text-white text-xs font-semibold rounded-lg hover:bg-[#3e6436] disabled:opacity-50 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 bg-[#1f5135] text-white text-xs font-semibold rounded-lg hover:bg-[#163d27] disabled:opacity-50 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <Cpu className="w-4 h-4" />
               <span>{runningSwarm ? 'Running 7 Agents...' : 'Run 7-Agent Intelligence Swarm'}</span>
@@ -283,24 +283,24 @@ export function CasePassportWorkspace({
       )}
 
       {actionFeedback && (
-        <div className="text-xs text-[#233b1e] bg-[#e5f0dc] border border-[#bbd5a9] rounded-lg p-3.5 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#355a2e] shrink-0" />
+        <div className="text-xs text-[#173222] bg-[#d4e2d5] border border-[#a8c3aa] rounded-lg p-3.5 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#1f5135] shrink-0" />
           <span>{actionFeedback}</span>
         </div>
       )}
 
       {/* Visual Progress Timeline & Accountability Banner */}
-      <section className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#efe1d3] pb-4">
+      <section className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#dce7dd] pb-4">
           <div>
-            <p className="text-xs text-[#6e7a69]">Current Lifecycle Status</p>
-            <p className="text-lg font-bold text-[#232b21]">{targetCase.status}</p>
+            <p className="text-xs text-[#526b5c]">Current Lifecycle Status</p>
+            <p className="text-lg font-bold text-[#14261c]">{targetCase.status}</p>
           </div>
           <div className="md:text-right">
-            <p className="text-xs text-[#6e7a69]">
+            <p className="text-xs text-[#526b5c]">
               Pending Next Step · Responsible: {targetCase.nextResponsibleRole || 'Coordinator'}
             </p>
-            <p className="text-sm font-medium text-[#355a2e]">
+            <p className="text-sm font-medium text-[#2b6644]">
               {targetCase.nextPendingStep || 'Awaiting coordinator review'}
             </p>
           </div>
@@ -315,10 +315,10 @@ export function CasePassportWorkspace({
                 key={step}
                 className={`p-2.5 rounded-lg border text-[11px] leading-tight ${
                   isCurrent
-                    ? 'border-[#4e7a45] bg-[#e5f0dc] text-[#233b1e] font-semibold'
+                    ? 'border-[#1f5135] bg-[#d4e2d5] text-[#14261c] font-semibold'
                     : isComplete
-                    ? 'border-[#c7dcba] bg-[#f1f7ec] text-[#2f5228]'
-                    : 'border-[#e4d3c2] bg-[#f3e6d8]/70 text-[#6e7a69]'
+                    ? 'border-[#b9cfb9] bg-[#e8f0e8] text-[#20442d]'
+                    : 'border-[#c7d7c8] bg-[#e2ebe2]/70 text-[#526b5c]'
                 }`}
               >
                 <span className="block font-mono text-[10px] mb-1">
@@ -336,72 +336,72 @@ export function CasePassportWorkspace({
         {/* Left 7 columns: Situation, Supplies, Shortages, Weather, AI Analysis */}
         <div className="lg:col-span-7 space-y-6">
           {/* 1-5: Community, Reported Situation, People Affected */}
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#232b21] border-b border-[#efe1d3] pb-3">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#14261c] border-b border-[#dce7dd] pb-3">
               01–05. Community, Situation & Verification Evidence
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div>
-                <p className="text-[#6e7a69]">Community</p>
-                <p className="font-medium text-[#232b21] mt-0.5">{targetCase.communityName}</p>
+                <p className="text-[#526b5c]">Community</p>
+                <p className="font-medium text-[#14261c] mt-0.5">{targetCase.communityName}</p>
               </div>
               <div>
-                <p className="text-[#6e7a69]">District / State</p>
-                <p className="font-medium text-[#232b21] mt-0.5">
+                <p className="text-[#526b5c]">District / State</p>
+                <p className="font-medium text-[#14261c] mt-0.5">
                   {targetCase.location.district}, {targetCase.location.state}
                 </p>
               </div>
               <div>
-                <p className="text-[#6e7a69]">People Affected</p>
-                <p className="font-mono tabular-nums font-semibold text-[#232b21] mt-0.5">
+                <p className="text-[#526b5c]">People Affected</p>
+                <p className="font-mono tabular-nums font-semibold text-[#14261c] mt-0.5">
                   {targetCase.peopleAffected} ({targetCase.vulnerableCount ?? 0} vulnerable)
                 </p>
               </div>
               <div>
-                <p className="text-[#6e7a69]">Coordinator</p>
-                <p className="font-medium text-[#232b21] mt-0.5">
+                <p className="text-[#526b5c]">Coordinator</p>
+                <p className="font-medium text-[#14261c] mt-0.5">
                   {targetCase.assignedCoordinatorName || 'Unassigned'}
                 </p>
               </div>
             </div>
             <div className="pt-2">
-              <p className="text-xs text-[#6e7a69] mb-1">Reported Situation</p>
-              <p className="text-sm text-[#232b21] leading-relaxed">{targetCase.reportedSituation}</p>
+              <p className="text-xs text-[#526b5c] mb-1">Reported Situation</p>
+              <p className="text-sm text-[#14261c] leading-relaxed">{targetCase.reportedSituation}</p>
             </div>
-            <div className="pt-2 border-t border-[#efe1d3]">
-              <p className="text-xs text-[#6e7a69] mb-1">
-                Evidence Status: <span className="font-semibold text-[#232b21]">{targetCase.evidenceStatus}</span>
+            <div className="pt-2 border-t border-[#dce7dd]">
+              <p className="text-xs text-[#526b5c] mb-1">
+                Evidence Status: <span className="font-semibold text-[#14261c]">{targetCase.evidenceStatus}</span>
               </p>
-              <p className="text-xs text-[#4f5b4b]">
+              <p className="text-xs text-[#344d3e]">
                 {targetCase.evidenceNotes || 'No supporting evidence note logged yet.'}
               </p>
             </div>
           </div>
 
           {/* 6 & 16: Required Supplies & Outstanding Shortages */}
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#232b21] border-b border-[#efe1d3] pb-3">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#14261c] border-b border-[#dce7dd] pb-3">
               06 & 16. Required Supplies & Outstanding Shortages
             </h2>
             <table className="w-full text-xs text-left">
               <thead>
-                <tr className="border-b border-[#e4d3c2] text-[#6e7a69]">
+                <tr className="border-b border-[#c7d7c8] text-[#526b5c]">
                   <th className="py-2">Supply Item</th>
                   <th className="py-2 text-right">Requested</th>
                   <th className="py-2 text-right">Fulfilled</th>
                   <th className="py-2 text-right">Remaining Shortage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#efe1d3]">
+              <tbody className="divide-y divide-[#dce7dd]">
                 {targetCase.requiredSupplies.map((s, idx) => {
                   const shortage = Math.max(0, s.requestedQty - (s.fulfilledQty || 0));
                   return (
                     <tr key={idx}>
-                      <td className="py-2.5 font-medium text-[#232b21]">{s.itemName}</td>
-                      <td className="py-2.5 text-right font-mono tabular-nums text-[#232b21]">
+                      <td className="py-2.5 font-medium text-[#14261c]">{s.itemName}</td>
+                      <td className="py-2.5 text-right font-mono tabular-nums text-[#14261c]">
                         {s.requestedQty} {s.unit}
                       </td>
-                      <td className="py-2.5 text-right font-mono tabular-nums text-[#355a2e]">
+                      <td className="py-2.5 text-right font-mono tabular-nums text-[#2b6644]">
                         {s.fulfilledQty || 0} {s.unit}
                       </td>
                       <td className="py-2.5 text-right font-mono tabular-nums text-red-700 font-semibold">
@@ -415,59 +415,59 @@ export function CasePassportWorkspace({
           </div>
 
           {/* 7–10: AI Swarm Intelligence & Weather/Route Guardian */}
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#232b21] border-b border-[#efe1d3] pb-3">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#14261c] border-b border-[#dce7dd] pb-3">
               07–10. Multi-Agent Intelligence & Weather Considerations
             </h2>
             {!targetCase.aiAnalysis && !targetCase.weatherConsiderations ? (
-              <p className="text-xs text-[#6e7a69]">
+              <p className="text-xs text-[#526b5c]">
                 Click "Run 7-Agent Intelligence Swarm" above to generate Signal Scout, Trust & Verification, Weather & Route Guardian, Resource Scout, and Fairness & Priority analysis.
               </p>
             ) : (
               <div className="space-y-4 text-xs">
                 {targetCase.weatherConsiderations && (
-                  <div className="p-3.5 rounded-lg bg-[#e5f0dc]/70 border border-[#c7dcba] space-y-1">
-                    <div className="flex items-center justify-between font-medium text-[#232b21]">
+                  <div className="p-3.5 rounded-lg bg-[#d4e2d5]/70 border border-[#a8c3aa] space-y-1">
+                    <div className="flex items-center justify-between font-medium text-[#14261c]">
                       <span className="inline-flex items-center gap-1.5">
-                        <CloudRain className="w-4 h-4 text-[#4e7a45]" />
+                        <CloudRain className="w-4 h-4 text-[#1f5135]" />
                         <span>Weather & Route Guardian ({targetCase.weatherConsiderations.riskLevel} Risk)</span>
                       </span>
-                      <span className="text-[11px] text-[#4f5b4b]">
+                      <span className="text-[11px] text-[#344d3e]">
                         {targetCase.weatherConsiderations.sourceLabel}
                       </span>
                     </div>
-                    <p className="text-[#232b21]">{targetCase.weatherConsiderations.condition}</p>
-                    <p className="text-[#4f5b4b]">{targetCase.weatherConsiderations.advisory}</p>
+                    <p className="text-[#14261c]">{targetCase.weatherConsiderations.condition}</p>
+                    <p className="text-[#344d3e]">{targetCase.weatherConsiderations.advisory}</p>
                   </div>
                 )}
 
                 {targetCase.aiAnalysis?.signalSummary && (
                   <div>
-                    <p className="font-semibold text-[#232b21]">Signal Scout Summary</p>
-                    <p className="text-[#4f5b4b] mt-0.5">{targetCase.aiAnalysis.signalSummary}</p>
+                    <p className="font-semibold text-[#14261c]">Signal Scout Summary</p>
+                    <p className="text-[#344d3e] mt-0.5">{targetCase.aiAnalysis.signalSummary}</p>
                   </div>
                 )}
 
                 {targetCase.aiAnalysis?.fairnessRationale && (
                   <div>
-                    <p className="font-semibold text-[#232b21]">
+                    <p className="font-semibold text-[#14261c]">
                       Fairness & Priority Rationale ({targetCase.aiAnalysis.recommendedPriority})
                     </p>
-                    <p className="text-[#4f5b4b] mt-0.5">{targetCase.aiAnalysis.fairnessRationale}</p>
+                    <p className="text-[#344d3e] mt-0.5">{targetCase.aiAnalysis.fairnessRationale}</p>
                   </div>
                 )}
 
                 {targetCase.aiAnalysis?.matchedWarehouses &&
                   targetCase.aiAnalysis.matchedWarehouses.length > 0 && (
                     <div>
-                      <p className="font-semibold text-[#232b21] mb-1">
+                      <p className="font-semibold text-[#14261c] mb-1">
                         Resource Scout Warehouse Matches
                       </p>
                       <div className="space-y-1">
                         {targetCase.aiAnalysis.matchedWarehouses.map((m, i) => (
                           <div
                             key={i}
-                            className="flex justify-between text-[#232b21] bg-[#f3e6d8] px-3 py-1.5 rounded"
+                            className="flex justify-between text-[#14261c] bg-[#e2ebe2] px-3 py-1.5 rounded"
                           >
                             <span>
                               {m.warehouseName} · {m.itemName}
@@ -483,8 +483,8 @@ export function CasePassportWorkspace({
 
                 {targetCase.aiAnalysis?.accountabilityAudit && (
                   <div>
-                    <p className="font-semibold text-[#232b21]">Proof & Accountability Audit</p>
-                    <p className="text-[#4f5b4b] mt-0.5">{targetCase.aiAnalysis.accountabilityAudit}</p>
+                    <p className="font-semibold text-[#14261c]">Proof & Accountability Audit</p>
+                    <p className="text-[#344d3e] mt-0.5">{targetCase.aiAnalysis.accountabilityAudit}</p>
                   </div>
                 )}
               </div>
@@ -492,48 +492,48 @@ export function CasePassportWorkspace({
           </div>
 
           {/* 18. Complete Activity & Audit Timeline + Swarm Executions */}
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#232b21] border-b border-[#efe1d3] pb-3">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#14261c] border-b border-[#dce7dd] pb-3">
               18. Complete Activity & Agent Execution Audit Timeline
             </h2>
             <div className="space-y-3">
               {timeline.map((ev) => (
-                <div key={ev.id} className="pb-3 border-b border-[#efe1d3] last:border-0 text-xs">
-                  <div className="flex items-center justify-between text-[#6e7a69]">
-                    <span className="font-medium text-[#232b21]">
+                <div key={ev.id} className="pb-3 border-b border-[#dce7dd] last:border-0 text-xs">
+                  <div className="flex items-center justify-between text-[#526b5c]">
+                    <span className="font-medium text-[#14261c]">
                       {ev.actorName} ({ev.actorRole})
                     </span>
                     <span className="font-mono">{ev.actionType}</span>
                   </div>
-                  <p className="text-[#4f5b4b] mt-1">{ev.summary}</p>
+                  <p className="text-[#344d3e] mt-1">{ev.summary}</p>
                   {ev.evidenceNote && (
-                    <p className="text-[#6e7a69] mt-0.5">Evidence: {ev.evidenceNote}</p>
+                    <p className="text-[#526b5c] mt-0.5">Evidence: {ev.evidenceNote}</p>
                   )}
                 </div>
               ))}
               {timeline.length === 0 && (
-                <p className="text-xs text-[#6e7a69]">No timeline entries recorded yet.</p>
+                <p className="text-xs text-[#526b5c]">No timeline entries recorded yet.</p>
               )}
             </div>
 
             {executions.length > 0 && (
-              <div className="pt-4 border-t border-[#e4d3c2] space-y-2">
-                <p className="text-xs font-semibold text-[#232b21]">
+              <div className="pt-4 border-t border-[#c7d7c8] space-y-2">
+                <p className="text-xs font-semibold text-[#14261c]">
                   Recorded Swarm Agent Executions ({executions.length})
                 </p>
                 <div className="space-y-2 max-h-64 overflow-y-auto">
                   {executions.map((ex) => (
                     <div
                       key={ex.executionId}
-                      className="p-3 bg-[#f3e6d8]/70 border border-[#e4d3c2] rounded-lg text-xs space-y-1"
+                      className="p-3 bg-[#e2ebe2]/70 border border-[#c7d7c8] rounded-lg text-xs space-y-1"
                     >
-                      <div className="flex justify-between font-mono text-[11px] text-[#6e7a69]">
+                      <div className="flex justify-between font-mono text-[11px] text-[#526b5c]">
                         <span>{ex.agentName}</span>
                         <span>{ex.executionId}</span>
                       </div>
-                      <p className="text-[#232b21]">{ex.outputSummary}</p>
+                      <p className="text-[#14261c]">{ex.outputSummary}</p>
                       {ex.confidenceNote && (
-                        <p className="text-[#6e7a69]">{ex.confidenceNote}</p>
+                        <p className="text-[#526b5c]">{ex.confidenceNote}</p>
                       )}
                     </div>
                   ))}
@@ -546,16 +546,16 @@ export function CasePassportWorkspace({
         {/* Right 5 columns: Coordinator Governance, Relief Orders, Recipient Confirmation */}
         <div className="lg:col-span-5 space-y-6">
           {/* 11–14: Coordinator Controls & Relief Order Creation */}
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-5">
-            <h2 className="text-base font-semibold text-[#232b21] border-b border-[#efe1d3] pb-3 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#4e7a45]" />
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-5">
+            <h2 className="text-base font-semibold text-[#14261c] border-b border-[#dce7dd] pb-3 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#1f5135]" />
               <span>11–14. Coordinator Decisions & Relief Orders</span>
             </h2>
 
             {isStaff && user ? (
               <div className="space-y-4 text-xs">
                 <div className="space-y-2">
-                  <label className="block font-medium text-[#4f5b4b]">
+                  <label className="block font-medium text-[#344d3e]">
                     Verification Evidence Notes
                   </label>
                   <input
@@ -563,7 +563,7 @@ export function CasePassportWorkspace({
                     value={evidenceInput}
                     onChange={(e) => setEvidenceInput(e.target.value)}
                     placeholder="Record call/field check reference"
-                    className="w-full bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                    className="w-full bg-white text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                   />
                   <div className="flex flex-wrap gap-2">
                     <button
@@ -579,7 +579,7 @@ export function CasePassportWorkspace({
                           evidenceNote: evidenceInput || 'Verified by coordinator.',
                         })
                       }
-                      className="px-3 py-1.5 bg-[#4e7a45] text-white rounded-lg font-medium hover:bg-[#3e6436] disabled:opacity-50"
+                      className="px-3 py-1.5 bg-[#1f5135] text-white rounded-lg font-medium hover:bg-[#163d27] disabled:opacity-50"
                     >
                       Mark Human Verified
                     </button>
@@ -596,15 +596,15 @@ export function CasePassportWorkspace({
                           evidenceNote: evidenceInput || 'Clarification requested.',
                         })
                       }
-                      className="px-3 py-1.5 bg-[#fffbf7] border border-[#d6c0aa] text-[#4f5b4b] rounded-lg font-medium hover:border-[#4e7a45] hover:text-[#232b21]"
+                      className="px-3 py-1.5 bg-[#f8faf7] border border-[#adc2af] text-[#344d3e] rounded-lg font-medium hover:border-[#1f5135] hover:text-[#14261c]"
                     >
                       Request Info
                     </button>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#efe1d3] space-y-2">
-                  <label className="block font-medium text-[#4f5b4b]">
+                <div className="pt-3 border-t border-[#dce7dd] space-y-2">
+                  <label className="block font-medium text-[#344d3e]">
                     Approved Action Plan
                   </label>
                   <textarea
@@ -612,7 +612,7 @@ export function CasePassportWorkspace({
                     value={actionPlanDraft}
                     onChange={(e) => setActionPlanDraft(e.target.value)}
                     placeholder="Specify approved warehouse allocation, transport safeguards, and coordinator assignment..."
-                    className="w-full bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                    className="w-full bg-white text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                   />
                   <button
                     type="button"
@@ -626,20 +626,20 @@ export function CasePassportWorkspace({
                         summary: `Approved action plan: ${actionPlanDraft.slice(0, 200)}`,
                       })
                     }
-                    className="w-full py-2 bg-[#232b21] text-white rounded-lg font-medium hover:bg-[#344031] disabled:opacity-50"
+                    className="w-full py-2 bg-[#14261c] text-white rounded-lg font-medium hover:bg-[#203b2c] disabled:opacity-50"
                   >
                     Approve Action Plan
                   </button>
                 </div>
 
-                <div className="pt-3 border-t border-[#efe1d3] space-y-2">
-                  <label className="block font-medium text-[#4f5b4b]">
+                <div className="pt-3 border-t border-[#dce7dd] space-y-2">
+                  <label className="block font-medium text-[#344d3e]">
                     Create Relief Order from Warehouse
                   </label>
                   <select
                     value={selectedWarehouseId}
                     onChange={(e) => setSelectedWarehouseId(e.target.value)}
-                    className="w-full border border-[#d6c0aa] rounded-lg px-3 py-2 bg-[#fffbf7] text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                    className="w-full border border-[#adc2af] rounded-lg px-3 py-2 bg-white text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                   >
                     {warehouses.map((w) => (
                       <option key={w.id} value={w.id}>
@@ -651,7 +651,7 @@ export function CasePassportWorkspace({
                     type="button"
                     disabled={actionBusy}
                     onClick={handleCreateOrderFromCase}
-                    className="w-full py-2 bg-[#4e7a45] text-white rounded-lg font-medium hover:bg-[#3e6436] disabled:opacity-50 flex items-center justify-center gap-1.5"
+                    className="w-full py-2 bg-[#1f5135] text-white rounded-lg font-medium hover:bg-[#163d27] disabled:opacity-50 flex items-center justify-center gap-1.5"
                   >
                     <Truck className="w-4 h-4" />
                     <span>Create Relief Order</span>
@@ -659,21 +659,21 @@ export function CasePassportWorkspace({
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#6e7a69]">
+              <p className="text-xs text-[#526b5c]">
                 Coordinator verification and dispatch controls require an authorised staff account.
               </p>
             )}
 
             {/* Linked Relief Orders */}
-            <div className="pt-4 border-t border-[#e4d3c2] space-y-2">
+            <div className="pt-4 border-t border-[#c7d7c8] space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-[#232b21]">
+                <p className="text-xs font-semibold text-[#14261c]">
                   Linked Relief Orders ({linkedOrders.length})
                 </p>
                 <button
                   type="button"
                   onClick={onOpenOrdersTab}
-                  className="text-xs text-[#4e7a45] hover:underline font-medium"
+                  className="text-xs text-[#1f5135] hover:underline font-medium"
                 >
                   Open Orders View
                 </button>
@@ -681,45 +681,45 @@ export function CasePassportWorkspace({
               {linkedOrders.map((ord) => (
                 <div
                   key={ord.id}
-                  className="p-3 bg-[#f3e6d8]/70 border border-[#e4d3c2] rounded-lg text-xs space-y-1"
+                  className="p-3 bg-[#e2ebe2]/70 border border-[#c7d7c8] rounded-lg text-xs space-y-1"
                 >
                   <div className="flex justify-between font-mono">
-                    <span className="font-semibold text-[#232b21]">{ord.orderCode}</span>
-                    <span className="text-[#355a2e] font-semibold">{ord.dispatchStatus}</span>
+                    <span className="font-semibold text-[#14261c]">{ord.orderCode}</span>
+                    <span className="text-[#2b6644] font-semibold">{ord.dispatchStatus}</span>
                   </div>
-                  <p className="text-[#4f5b4b]">{ord.sourceWarehouseName}</p>
-                  <p className="text-[#6e7a69]">{ord.deliveryStatus}</p>
+                  <p className="text-[#344d3e]">{ord.sourceWarehouseName}</p>
+                  <p className="text-[#526b5c]">{ord.deliveryStatus}</p>
                 </div>
               ))}
               {linkedOrders.length === 0 && (
-                <p className="text-xs text-[#6e7a69]">No relief orders created for this case yet.</p>
+                <p className="text-xs text-[#526b5c]">No relief orders created for this case yet.</p>
               )}
             </div>
           </div>
 
           {/* 15 & 17: Recipient Confirmation & Proof-to-Action Resolution Gate */}
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#232b21] border-b border-[#efe1d3] pb-3 flex items-center gap-2">
-              <FileCheck2 className="w-4 h-4 text-[#4e7a45]" />
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#14261c] border-b border-[#dce7dd] pb-3 flex items-center gap-2">
+              <FileCheck2 className="w-4 h-4 text-[#1f5135]" />
               <span>15 & 17. Recipient Confirmation & Final Outcome</span>
             </h2>
 
             <div className="text-xs space-y-3">
-              <div className="p-3 rounded-lg bg-[#f3e6d8]/70 border border-[#e4d3c2]">
-                <p className="text-[#6e7a69]">Recipient Confirmation Status</p>
-                <p className="font-semibold text-[#232b21] mt-0.5">
+              <div className="p-3 rounded-lg bg-[#e2ebe2]/70 border border-[#c7d7c8]">
+                <p className="text-[#526b5c]">Recipient Confirmation Status</p>
+                <p className="font-semibold text-[#14261c] mt-0.5">
                   {targetCase.recipientConfirmation?.confirmed
                     ? `Confirmed by ${targetCase.recipientConfirmation.confirmedBy}`
                     : 'Not yet confirmed by community recipient'}
                 </p>
                 {targetCase.recipientConfirmation?.notes && (
-                  <p className="text-[#4f5b4b] mt-1">{targetCase.recipientConfirmation.notes}</p>
+                  <p className="text-[#344d3e] mt-1">{targetCase.recipientConfirmation.notes}</p>
                 )}
               </div>
 
               {user && (isStaff || targetCase.reporterUid === user.uid) && (
                 <div className="space-y-2">
-                  <label className="block font-medium text-[#4f5b4b]">
+                  <label className="block font-medium text-[#344d3e]">
                     Confirmation / Fulfilment Evidence Note
                   </label>
                   <input
@@ -727,7 +727,7 @@ export function CasePassportWorkspace({
                     value={recipientNotes}
                     onChange={(e) => setRecipientNotes(e.target.value)}
                     placeholder="Signed receipt, delivery count, or community elder confirmation"
-                    className="w-full bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                    className="w-full bg-white text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                   />
 
                   <button
@@ -774,7 +774,7 @@ export function CasePassportWorkspace({
                         }
                       }
                     }}
-                    className="w-full py-2 bg-[#fffbf7] border border-[#d6c0aa] text-[#232b21] rounded-lg font-medium hover:border-[#4e7a45] hover:bg-[#f3e6d8] disabled:opacity-50"
+                    className="w-full py-2 bg-[#f8faf7] border border-[#adc2af] text-[#14261c] rounded-lg font-medium hover:border-[#1f5135] hover:bg-[#e2ebe2] disabled:opacity-50"
                   >
                     Record Recipient Confirmation
                   </button>
@@ -797,7 +797,7 @@ export function CasePassportWorkspace({
                             recipientNotes.trim() || targetCase.recipientConfirmation?.notes || '',
                         })
                       }
-                      className="w-full py-2 bg-[#4e7a45] text-white rounded-lg font-medium hover:bg-[#3e6436] disabled:opacity-50"
+                      className="w-full py-2 bg-[#1f5135] text-white rounded-lg font-medium hover:bg-[#163d27] disabled:opacity-50"
                     >
                       Mark Case RESOLVED (Requires Confirmation)
                     </button>

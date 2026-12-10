@@ -99,18 +99,18 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#232b21]/45 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#14261c]/45 flex items-center justify-center p-4"
       role="dialog"
       aria-label="Demo QR Campaign Support"
     >
-      <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl w-full max-w-md p-6 space-y-5">
+      <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl w-full max-w-md p-6 space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-amber-800">
               Demo QR Payment Mode · No real money processed
             </p>
-            <h2 className="text-lg font-semibold text-[#232b21] mt-1">{campaign.title}</h2>
-            <p className="text-xs text-[#6e7a69] font-mono mt-0.5">
+            <h2 className="text-lg font-semibold text-[#14261c] mt-1">{campaign.title}</h2>
+            <p className="text-xs text-[#526b5c] font-mono mt-0.5">
               {campaign.campaignCode} {campaign.linkedCaseCode ? `· Linked ${campaign.linkedCaseCode}` : ''}
             </p>
           </div>
@@ -118,7 +118,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
             type="button"
             onClick={onClose}
             aria-label="Close Demo QR modal"
-            className="p-1.5 text-[#6e7a69] hover:text-[#232b21] rounded-lg"
+            className="p-1.5 text-[#526b5c] hover:text-[#14261c] rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,19 +131,19 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
         )}
 
         {confirmedCode ? (
-          <div className="bg-[#e5f0dc] border border-[#c7dcba] rounded-xl p-5 space-y-3 text-center">
-            <CheckCircle2 className="w-8 h-8 text-[#4e7a45] mx-auto" />
-            <h3 className="text-base font-semibold text-[#232b21]">
+          <div className="bg-[#d4e2d5] border border-[#a8c3aa] rounded-xl p-5 space-y-3 text-center">
+            <CheckCircle2 className="w-8 h-8 text-[#1f5135] mx-auto" />
+            <h3 className="text-base font-semibold text-[#14261c]">
               Demo Contribution Recorded
             </h3>
-            <p className="text-xs text-[#4f5b4b]">
+            <p className="text-xs text-[#344d3e]">
               Ledger code <span className="font-mono font-medium">{confirmedCode}</span> for ₹
               {amountInr.toLocaleString('en-IN')} has been logged in the campaign accountability ledger (Demo Mode).
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-[#232b21] text-white text-sm font-medium rounded-lg hover:bg-[#344031]"
+              className="px-4 py-2 bg-[#14261c] text-white text-sm font-medium rounded-lg hover:bg-[#203b2c]"
             >
               Done
             </button>
@@ -151,7 +151,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
         ) : (
           <>
             <div className="space-y-2">
-              <label className="block text-xs font-medium text-[#4f5b4b]">
+              <label className="block text-xs font-medium text-[#344d3e]">
                 Select Demo Amount (INR)
               </label>
               <div className="grid grid-cols-4 gap-2">
@@ -165,8 +165,8 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
                     }}
                     className={`py-2 text-xs font-mono tabular-nums rounded-lg border transition-colors ${
                       amountInr === amt
-                        ? 'bg-[#4e7a45] text-white border-[#4e7a45]'
-                        : 'bg-white text-[#232b21] border-[#d6c0aa] hover:border-[#4e7a45]'
+                        ? 'bg-[#1f5135] text-white border-[#1f5135]'
+                        : 'bg-white text-[#14261c] border-[#adc2af] hover:border-[#1f5135]'
                     }`}
                   >
                     ₹{amt}
@@ -182,7 +182,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
                   setAmountInr(Number(e.target.value));
                   setQrPayload(null);
                 }}
-                className="w-full text-sm font-mono tabular-nums bg-white border border-[#d6c0aa] rounded-lg px-3 py-2"
+                className="w-full text-sm font-mono tabular-nums bg-white border border-[#adc2af] rounded-lg px-3 py-2"
               />
             </div>
 
@@ -191,17 +191,17 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
                 type="button"
                 disabled={loadingQr}
                 onClick={() => generateQr(amountInr)}
-                className="w-full py-2.5 bg-[#4e7a45] text-white text-sm font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50 transition-colors"
+                className="w-full py-2.5 bg-[#1f5135] text-white text-sm font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50 transition-colors"
               >
                 {loadingQr ? 'Generating Demo QR...' : 'Generate Demo UPI QR Code'}
               </button>
             ) : (
-              <div className="border border-[#e4d3c2] rounded-xl p-5 flex flex-col items-center gap-3 bg-[#f3e6d8]">
-                <div className="bg-white p-3 rounded-lg border border-[#e4d3c2]">
+              <div className="border border-[#c7d7c8] rounded-xl p-5 flex flex-col items-center gap-3 bg-[#e2ebe2]">
+                <div className="bg-white p-3 rounded-lg border border-[#c7d7c8]">
                   <QRCodeSVG value={qrPayload.upiUri} size={160} level="M" />
                 </div>
                 <div className="text-center space-y-1">
-                  <p className="text-xs font-mono text-[#232b21]">{qrPayload.demoReferenceId}</p>
+                  <p className="text-xs font-mono text-[#14261c]">{qrPayload.demoReferenceId}</p>
                   <p className="text-xs text-amber-800">{qrPayload.disclaimer}</p>
                 </div>
 
@@ -210,7 +210,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
                     type="button"
                     disabled={authLoading}
                     onClick={handleSignIn}
-                    className="w-full py-2.5 bg-[#232b21] text-white text-xs font-medium rounded-lg hover:bg-[#344031] disabled:opacity-50"
+                    className="w-full py-2.5 bg-[#14261c] text-white text-xs font-medium rounded-lg hover:bg-[#203b2c] disabled:opacity-50"
                   >
                     {authLoading ? 'Opening Google Sign-In...' : 'Sign in with Google to Log Demo Contribution'}
                   </button>
@@ -219,7 +219,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
                     type="button"
                     disabled={confirming}
                     onClick={confirmDemoContribution}
-                    className="w-full py-2.5 bg-[#4e7a45] text-white text-sm font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50 transition-colors"
+                    className="w-full py-2.5 bg-[#1f5135] text-white text-sm font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50 transition-colors"
                   >
                     {confirming ? 'Recording Demo Pledge...' : 'Simulate Demo QR Confirmation'}
                   </button>

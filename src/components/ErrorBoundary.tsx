@@ -34,20 +34,20 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#faf1e8] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-8 space-y-4">
+        <div className="min-h-screen bg-[#eef3ee] flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-8 space-y-4">
             <p className="text-xs font-medium text-red-700">Application Recovery</p>
-            <h1 className="text-xl font-semibold text-[#232b21]">
+            <h1 className="text-xl font-semibold text-[#14261c]">
               Something interrupted this view
             </h1>
-            <p className="text-sm text-[#4f5b4b] leading-relaxed">{friendly}</p>
+            <p className="text-sm text-[#344d3e] leading-relaxed">{friendly}</p>
             <button
               type="button"
               onClick={() => {
                 this.setState({ hasError: false, message: '' });
                 window.location.reload();
               }}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#4e7a45] rounded-lg hover:bg-[#3e6436] transition-colors"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#1f5135] rounded-lg hover:bg-[#163d27] transition-colors"
             >
               Reload SAHAYA ONE
             </button>

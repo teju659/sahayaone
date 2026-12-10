@@ -98,19 +98,19 @@ export function CommunityHome({
     <div dir={langMeta.scriptDirection || 'ltr'} className="space-y-14 pb-16">
       {/* Hero Split — Strict 2-column balance with items-stretch */}
       <section className="max-w-[1200px] mx-auto px-6 pt-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#e4d3c2]">
-          <p className="text-xs font-medium text-[#4f5b4b]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#c7d7c8]">
+          <p className="text-xs font-medium text-[#344d3e]">
             SAHAYA ONE · {strings.tagline} · {strings.demoPaymentBanner}
           </p>
           <div className="flex items-center gap-2">
-            <label htmlFor="community-lang" className="text-xs text-[#6e7a69]">
+            <label htmlFor="community-lang" className="text-xs text-[#526b5c]">
               Language
             </label>
             <select
               id="community-lang"
               value={language}
               onChange={(e) => onChangeLanguage(e.target.value as LanguageCode)}
-              className="text-xs bg-[#fffbf7] border border-[#d6c0aa] rounded-md px-2.5 py-1.5 text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+              className="text-xs bg-[#f8faf7] border border-[#adc2af] rounded-md px-2.5 py-1.5 text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
             >
               {SUPPORTED_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
@@ -124,10 +124,10 @@ export function CommunityHome({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#232b21] leading-[1.12]">
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#14261c] leading-[1.12]">
                 {strings.heroTitle}
               </h1>
-              <p className="text-base text-[#4f5b4b] leading-relaxed max-w-xl">
+              <p className="text-base text-[#344d3e] leading-relaxed max-w-xl">
                 {strings.heroSubtitle}
               </p>
             </div>
@@ -136,14 +136,14 @@ export function CommunityHome({
               <button
                 type="button"
                 onClick={() => onOpenReportModal('emergency')}
-                className="px-6 py-3 bg-[#4e7a45] text-white text-sm font-semibold rounded-lg hover:bg-[#3e6436] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
+                className="px-6 py-3 bg-[#1f5135] text-white text-sm font-semibold rounded-lg hover:bg-[#163d27] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
               >
                 <AlertCircle className="w-4 h-4" />
                 <span>{strings.reportEmergency}</span>
               </button>
               <a
                 href="#track-case"
-                className="px-5 py-3 bg-[#fffbf7] border border-[#d6c0aa] text-[#232b21] text-sm font-medium rounded-lg hover:border-[#4e7a45] hover:bg-[#f3e6d8] transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-3 bg-[#f8faf7] border border-[#adc2af] text-[#14261c] text-sm font-medium rounded-lg hover:border-[#1f5135] hover:bg-[#e2ebe2] transition-colors whitespace-nowrap shrink-0"
               >
                 {strings.trackMyCase}
               </a>
@@ -151,7 +151,7 @@ export function CommunityHome({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative rounded-xl overflow-hidden border border-[#e4d3c2] bg-[#f3e6d8] h-full min-h-[280px]">
+            <div className="relative rounded-xl overflow-hidden border border-[#c7d7c8] bg-[#e2ebe2] h-full min-h-[280px]">
               <img
                 src="/src/assets/images/hero_sahaya_relief_1796880141391.jpg"
                 alt="Coordinated humanitarian supply hub with water and medical aid"
@@ -167,12 +167,12 @@ export function CommunityHome({
           <button
             type="button"
             onClick={() => onOpenReportModal('emergency')}
-            className="text-left bg-[#fffbf7] border border-[#e4d3c2] hover:border-[#4e7a45] rounded-xl p-5 transition-colors flex flex-col justify-between gap-3"
+            className="text-left bg-[#f8faf7] border border-[#c7d7c8] hover:border-[#1f5135] rounded-xl p-5 transition-colors flex flex-col justify-between gap-3"
           >
             <AlertCircle className="w-5 h-5 text-red-700" />
             <div>
-              <p className="text-sm font-semibold text-[#232b21]">{strings.reportEmergency}</p>
-              <p className="text-xs text-[#6e7a69] mt-1">
+              <p className="text-sm font-semibold text-[#14261c]">{strings.reportEmergency}</p>
+              <p className="text-xs text-[#526b5c] mt-1">
                 Receive a Case ID and verification review
               </p>
             </div>
@@ -181,12 +181,12 @@ export function CommunityHome({
           <button
             type="button"
             onClick={() => onOpenReportModal('supplies')}
-            className="text-left bg-[#fffbf7] border border-[#e4d3c2] hover:border-[#4e7a45] rounded-xl p-5 transition-colors flex flex-col justify-between gap-3"
+            className="text-left bg-[#f8faf7] border border-[#c7d7c8] hover:border-[#1f5135] rounded-xl p-5 transition-colors flex flex-col justify-between gap-3"
           >
-            <PackageCheck className="w-5 h-5 text-[#4e7a45]" />
+            <PackageCheck className="w-5 h-5 text-[#1f5135]" />
             <div>
-              <p className="text-sm font-semibold text-[#232b21]">{strings.requestSupplies}</p>
-              <p className="text-xs text-[#6e7a69] mt-1">
+              <p className="text-sm font-semibold text-[#14261c]">{strings.requestSupplies}</p>
+              <p className="text-xs text-[#526b5c] mt-1">
                 Water, medical kits, dry rations, or shelter
               </p>
             </div>
@@ -194,12 +194,12 @@ export function CommunityHome({
 
           <a
             href="#nearby-aid"
-            className="text-left bg-[#fffbf7] border border-[#e4d3c2] hover:border-[#4e7a45] rounded-xl p-5 transition-colors flex flex-col justify-between gap-3"
+            className="text-left bg-[#f8faf7] border border-[#c7d7c8] hover:border-[#1f5135] rounded-xl p-5 transition-colors flex flex-col justify-between gap-3"
           >
-            <Compass className="w-5 h-5 text-[#355a2e]" />
+            <Compass className="w-5 h-5 text-[#2b6644]" />
             <div>
-              <p className="text-sm font-semibold text-[#232b21]">{strings.nearbyAssistance}</p>
-              <p className="text-xs text-[#6e7a69] mt-1">
+              <p className="text-sm font-semibold text-[#14261c]">{strings.nearbyAssistance}</p>
+              <p className="text-xs text-[#526b5c] mt-1">
                 {warehouses.length} verified relief hubs listed
               </p>
             </div>
@@ -208,17 +208,17 @@ export function CommunityHome({
           <button
             type="button"
             onClick={onOpenPip}
-            className="text-left bg-[#fffbf7] border border-[#e4d3c2] hover:border-[#4e7a45] rounded-xl p-5 transition-colors flex items-center gap-3.5"
+            className="text-left bg-[#f8faf7] border border-[#c7d7c8] hover:border-[#1f5135] rounded-xl p-5 transition-colors flex items-center gap-3.5"
           >
             <img
               src="/src/assets/images/pip_assistant_avatar_1796880143532.jpg"
               alt="Pip the rescue puppy assistant"
               referrerPolicy="no-referrer"
-              className="w-12 h-12 rounded-full object-cover border border-[#c7dcba] shrink-0"
+              className="w-12 h-12 rounded-full object-cover border border-[#a8c3aa] shrink-0"
             />
             <div>
-              <p className="text-sm font-semibold text-[#232b21]">{strings.askPip}</p>
-              <p className="text-xs text-[#6e7a69] mt-1">
+              <p className="text-sm font-semibold text-[#14261c]">{strings.askPip}</p>
+              <p className="text-xs text-[#526b5c] mt-1">
                 Friendly guide in 12 Indian languages
               </p>
             </div>
@@ -228,29 +228,29 @@ export function CommunityHome({
 
       {/* Track My Case Section */}
       <section id="track-case" className="max-w-[1200px] mx-auto px-6 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e4d3c2] pb-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#c7d7c8] pb-4">
           <div>
-            <h2 className="text-2xl font-semibold text-[#232b21]">{strings.trackMyCase}</h2>
-            <p className="text-sm text-[#6e7a69] mt-1">
+            <h2 className="text-2xl font-semibold text-[#14261c]">{strings.trackMyCase}</h2>
+            <p className="text-sm text-[#526b5c] mt-1">
               Look up any public Case ID to inspect verified progress, next responsible step, and remaining shortages.
             </p>
           </div>
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-[#6e7a69] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#526b5c] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={trackQuery}
               onChange={(e) => setTrackQuery(e.target.value)}
               placeholder="Search Case ID (e.g. SAH-2026-1041)"
-              className="w-full text-sm bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg pl-9 pr-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+              className="w-full text-sm bg-[#f8faf7] text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg pl-9 pr-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
             />
           </div>
         </div>
 
         {trackedCases.length === 0 ? (
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-8 text-center space-y-2">
-            <p className="text-sm font-medium text-[#232b21]">No matching cases found</p>
-            <p className="text-xs text-[#6e7a69]">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-8 text-center space-y-2">
+            <p className="text-sm font-medium text-[#14261c]">No matching cases found</p>
+            <p className="text-xs text-[#526b5c]">
               Try clearing your search or submit a new emergency report above.
             </p>
           </div>
@@ -259,34 +259,34 @@ export function CommunityHome({
             {trackedCases.slice(0, 6).map((c) => (
               <div
                 key={c.id}
-                className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-5 flex flex-col justify-between gap-4"
+                className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#6e7a69] font-mono tabular-nums">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#526b5c] font-mono tabular-nums">
                     <span>{c.caseCode}</span>
                     <span>{c.isSimulated ? 'Simulated Case' : 'Live Case'}</span>
                   </div>
-                  <h3 className="text-base font-semibold text-[#232b21] leading-snug">
+                  <h3 className="text-base font-semibold text-[#14261c] leading-snug">
                     {c.title}
                   </h3>
-                  <p className="text-xs text-[#4f5b4b]">
+                  <p className="text-xs text-[#344d3e]">
                     {c.communityName} · {c.location.district}, {c.location.state} · {c.peopleAffected} people
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#efe1d3] space-y-2">
+                <div className="pt-3 border-t border-[#dce7dd] space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#6e7a69]">Lifecycle Status</span>
-                    <span className="font-semibold text-[#232b21]">{c.status}</span>
+                    <span className="text-[#526b5c]">Lifecycle Status</span>
+                    <span className="font-semibold text-[#14261c]">{c.status}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#6e7a69]">Evidence</span>
-                    <span className="text-[#4f5b4b]">{c.evidenceStatus}</span>
+                    <span className="text-[#526b5c]">Evidence</span>
+                    <span className="text-[#344d3e]">{c.evidenceStatus}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => onSelectCasePassport(c.id)}
-                    className="w-full mt-2 py-2 px-3 bg-[#f3e6d8] hover:bg-[#4e7a45] hover:text-white text-[#232b21] border border-[#e4d3c2] hover:border-[#4e7a45] rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
+                    className="w-full mt-2 py-2 px-3 bg-[#e2ebe2] hover:bg-[#1f5135] hover:text-white text-[#14261c] border border-[#c7d7c8] hover:border-[#1f5135] rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>Open Case Passport</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -300,9 +300,9 @@ export function CommunityHome({
 
       {/* Nearby Verified Assistance Hubs */}
       <section id="nearby-aid" className="max-w-[1200px] mx-auto px-6 space-y-6">
-        <div className="border-b border-[#e4d3c2] pb-4">
-          <h2 className="text-2xl font-semibold text-[#232b21]">{strings.nearbyAssistance}</h2>
-          <p className="text-sm text-[#6e7a69] mt-1">
+        <div className="border-b border-[#c7d7c8] pb-4">
+          <h2 className="text-2xl font-semibold text-[#14261c]">{strings.nearbyAssistance}</h2>
+          <p className="text-sm text-[#526b5c] mt-1">
             Verified humanitarian relief depots and public assistance collection points with tracked stock.
           </p>
         </div>
@@ -316,27 +316,27 @@ export function CommunityHome({
             return (
               <div
                 key={w.id}
-                className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-5 space-y-3"
+                className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-5 space-y-3"
               >
-                <div className="flex items-center justify-between text-xs text-[#6e7a69] font-mono">
+                <div className="flex items-center justify-between text-xs text-[#526b5c] font-mono">
                   <span>{w.warehouseCode}</span>
-                  <span className="tabular-nums text-[#355a2e] font-medium">{totalFree} units free</span>
+                  <span className="tabular-nums text-[#2b6644] font-medium">{totalFree} units free</span>
                 </div>
-                <h3 className="text-base font-semibold text-[#232b21]">{w.name}</h3>
-                <p className="text-xs text-[#4f5b4b] flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#6e7a69] shrink-0" />
+                <h3 className="text-base font-semibold text-[#14261c]">{w.name}</h3>
+                <p className="text-xs text-[#344d3e] flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#526b5c] shrink-0" />
                   <span>
                     {w.city}, {w.state}
                   </span>
                 </p>
-                <div className="pt-2 border-t border-[#efe1d3] space-y-1">
+                <div className="pt-2 border-t border-[#dce7dd] space-y-1">
                   {w.items.slice(0, 3).map((it) => (
                     <div
                       key={it.sku}
-                      className="flex items-center justify-between text-xs text-[#4f5b4b]"
+                      className="flex items-center justify-between text-xs text-[#344d3e]"
                     >
                       <span className="truncate pr-2">{it.itemName}</span>
-                      <span className="font-mono tabular-nums text-[#232b21] shrink-0">
+                      <span className="font-mono tabular-nums text-[#14261c] shrink-0">
                         {Math.max(0, it.availableQty - it.reservedQty)} {it.unit}
                       </span>
                     </div>
@@ -350,10 +350,10 @@ export function CommunityHome({
 
       {/* Verified Campaigns with Demo QR Support */}
       <section className="max-w-[1200px] mx-auto px-6 space-y-6">
-        <div className="border-b border-[#e4d3c2] pb-4 flex flex-wrap items-end justify-between gap-4">
+        <div className="border-b border-[#c7d7c8] pb-4 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-semibold text-[#232b21]">{strings.campaignsTitle}</h2>
-            <p className="text-sm text-[#6e7a69] mt-1">
+            <h2 className="text-2xl font-semibold text-[#14261c]">{strings.campaignsTitle}</h2>
+            <p className="text-sm text-[#526b5c] mt-1">
               Every campaign links directly to a verified Case Passport. {strings.demoPaymentBanner}
             </p>
           </div>
@@ -368,9 +368,9 @@ export function CommunityHome({
             return (
               <div
                 key={camp.id}
-                className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl overflow-hidden flex flex-col"
+                className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl overflow-hidden flex flex-col"
               >
-                <div className="aspect-[4/3] bg-[#f3e6d8] overflow-hidden">
+                <div className="aspect-[4/3] bg-[#e2ebe2] overflow-hidden">
                   <img
                     src={
                       camp.imagePath || '/src/assets/images/campaign_clean_water_1796880143693.jpg'
@@ -382,27 +382,27 @@ export function CommunityHome({
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2">
-                    <p className="text-xs text-[#6e7a69] font-mono">
+                    <p className="text-xs text-[#526b5c] font-mono">
                       {camp.campaignCode} · {camp.category} · {camp.location}
                     </p>
-                    <h3 className="text-lg font-semibold text-[#232b21]">{camp.title}</h3>
-                    <p className="text-sm text-[#4f5b4b] leading-relaxed">
+                    <h3 className="text-lg font-semibold text-[#14261c]">{camp.title}</h3>
+                    <p className="text-sm text-[#344d3e] leading-relaxed">
                       {camp.description}
                     </p>
                   </div>
 
                   <div className="space-y-3 pt-2">
-                    <div className="w-full h-2 bg-[#f3e6d8] rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-[#e2ebe2] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#4e7a45] rounded-full"
+                        className="h-full bg-[#1f5135] rounded-full"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
                     <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                      <span className="text-[#232b21] font-semibold">
+                      <span className="text-[#14261c] font-semibold">
                         ₹{camp.raisedAmountInr.toLocaleString('en-IN')} demo pledged
                       </span>
-                      <span className="text-[#6e7a69]">
+                      <span className="text-[#526b5c]">
                         Goal ₹{camp.targetAmountInr.toLocaleString('en-IN')} ({pct}%)
                       </span>
                     </div>
@@ -410,7 +410,7 @@ export function CommunityHome({
                       <button
                         type="button"
                         onClick={() => onOpenDemoQr(camp)}
-                        className="flex-1 py-2.5 px-4 bg-[#4e7a45] text-white text-xs font-semibold rounded-lg hover:bg-[#3e6436] transition-colors flex items-center justify-center gap-2"
+                        className="flex-1 py-2.5 px-4 bg-[#1f5135] text-white text-xs font-semibold rounded-lg hover:bg-[#163d27] transition-colors flex items-center justify-center gap-2"
                       >
                         <HeartHandshake className="w-4 h-4" />
                         <span>Support via Demo QR</span>
@@ -419,7 +419,7 @@ export function CommunityHome({
                         <button
                           type="button"
                           onClick={() => onSelectCasePassport(camp.linkedCaseId!)}
-                          className="py-2.5 px-4 bg-[#fffbf7] border border-[#d6c0aa] text-[#4f5b4b] text-xs font-medium rounded-lg hover:border-[#4e7a45] hover:text-[#232b21] transition-colors"
+                          className="py-2.5 px-4 bg-[#f8faf7] border border-[#adc2af] text-[#344d3e] text-xs font-medium rounded-lg hover:border-[#1f5135] hover:text-[#14261c] transition-colors"
                         >
                           View Case
                         </button>
@@ -435,29 +435,29 @@ export function CommunityHome({
 
       {/* Volunteer Opportunities */}
       <section className="max-w-[1200px] mx-auto px-6 space-y-6">
-        <div className="border-b border-[#e4d3c2] pb-4 flex items-center justify-between gap-4">
+        <div className="border-b border-[#c7d7c8] pb-4 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-semibold text-[#232b21]">{strings.volunteerTitle}</h2>
-            <p className="text-sm text-[#6e7a69] mt-1">
+            <h2 className="text-2xl font-semibold text-[#14261c]">{strings.volunteerTitle}</h2>
+            <p className="text-sm text-[#526b5c] mt-1">
               Join verified local coordination shifts linked directly to active relief needs.
             </p>
           </div>
-          {volMessage && <p className="text-xs font-medium text-[#355a2e]">{volMessage}</p>}
+          {volMessage && <p className="text-xs font-medium text-[#2b6644]">{volMessage}</p>}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {volunteers.map((v) => (
             <div
               key={v.id}
-              className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl p-5 flex items-center justify-between gap-4"
+              className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl p-5 flex items-center justify-between gap-4"
             >
               <div className="space-y-1.5">
-                <p className="text-xs text-[#6e7a69]">
+                <p className="text-xs text-[#526b5c]">
                   {v.location} · {v.status}
                 </p>
-                <h3 className="text-base font-semibold text-[#232b21]">{v.title}</h3>
-                <p className="text-xs text-[#4f5b4b]">{v.skillsNeeded}</p>
-                <p className="text-xs font-mono tabular-nums text-[#6e7a69]">
+                <h3 className="text-base font-semibold text-[#14261c]">{v.title}</h3>
+                <p className="text-xs text-[#344d3e]">{v.skillsNeeded}</p>
+                <p className="text-xs font-mono tabular-nums text-[#526b5c]">
                   {v.slotsFilled} / {v.slotsTotal} volunteers registered
                 </p>
               </div>
@@ -465,7 +465,7 @@ export function CommunityHome({
                 type="button"
                 disabled={v.slotsFilled >= v.slotsTotal}
                 onClick={() => setVolunteerModalOpp(v)}
-                className="px-4 py-2 bg-[#232b21] text-white text-xs font-medium rounded-lg hover:bg-[#344031] disabled:opacity-40 whitespace-nowrap shrink-0 flex items-center gap-1.5"
+                className="px-4 py-2 bg-[#14261c] text-white text-xs font-medium rounded-lg hover:bg-[#203b2c] disabled:opacity-40 whitespace-nowrap shrink-0 flex items-center gap-1.5"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Volunteer</span>
@@ -476,13 +476,13 @@ export function CommunityHome({
       </section>
 
       {volunteerModalOpp && (
-        <div className="fixed inset-0 z-50 bg-[#232b21]/45 flex items-center justify-center p-4">
-          <div className="bg-[#fffbf7] border border-[#e4d3c2] rounded-xl w-full max-w-md p-6 space-y-4">
-            <h3 className="text-lg font-semibold text-[#232b21]">{volunteerModalOpp.title}</h3>
-            <p className="text-xs text-[#6e7a69]">{volunteerModalOpp.location}</p>
+        <div className="fixed inset-0 z-50 bg-[#14261c]/45 flex items-center justify-center p-4">
+          <div className="bg-[#f8faf7] border border-[#c7d7c8] rounded-xl w-full max-w-md p-6 space-y-4">
+            <h3 className="text-lg font-semibold text-[#14261c]">{volunteerModalOpp.title}</h3>
+            <p className="text-xs text-[#526b5c]">{volunteerModalOpp.location}</p>
             {!user ? (
               <div className="space-y-3">
-                <p className="text-sm text-[#4f5b4b]">
+                <p className="text-sm text-[#344d3e]">
                   Please sign in with Google to register as a verified volunteer.
                 </p>
                 <div className="flex gap-2">
@@ -499,14 +499,14 @@ export function CommunityHome({
                         setAuthLoading(false);
                       }
                     }}
-                    className="px-4 py-2 bg-[#4e7a45] text-white text-xs font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50"
+                    className="px-4 py-2 bg-[#1f5135] text-white text-xs font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50"
                   >
                     {authLoading ? 'Signing in...' : 'Sign in with Google'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setVolunteerModalOpp(null)}
-                    className="px-4 py-2 text-xs text-[#4f5b4b]"
+                    className="px-4 py-2 text-xs text-[#344d3e]"
                   >
                     Cancel
                   </button>
@@ -515,7 +515,7 @@ export function CommunityHome({
             ) : (
               <form onSubmit={handleVolunteerSignup} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                  <label className="block text-xs font-medium text-[#344d3e] mb-1">
                     Availability Window
                   </label>
                   <input
@@ -523,11 +523,11 @@ export function CommunityHome({
                     required
                     value={volAvailability}
                     onChange={(e) => setVolAvailability(e.target.value)}
-                    className="w-full text-sm bg-[#fffbf7] text-[#232b21] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                    className="w-full text-sm bg-white text-[#14261c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#4f5b4b] mb-1">
+                  <label className="block text-xs font-medium text-[#344d3e] mb-1">
                     Relevant Skills / Languages Spoken
                   </label>
                   <input
@@ -535,21 +535,21 @@ export function CommunityHome({
                     value={volSkills}
                     onChange={(e) => setVolSkills(e.target.value)}
                     placeholder={volunteerModalOpp.skillsNeeded}
-                    className="w-full text-sm bg-[#fffbf7] text-[#232b21] placeholder:text-[#6e7a69] border border-[#d6c0aa] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+                    className="w-full text-sm bg-white text-[#14261c] placeholder:text-[#526b5c] border border-[#adc2af] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
                   />
                 </div>
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setVolunteerModalOpp(null)}
-                    className="px-4 py-2 text-xs font-medium text-[#4f5b4b]"
+                    className="px-4 py-2 text-xs font-medium text-[#344d3e]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={volSubmitting}
-                    className="px-4 py-2 bg-[#4e7a45] text-white text-xs font-medium rounded-lg hover:bg-[#3e6436]"
+                    className="px-4 py-2 bg-[#1f5135] text-white text-xs font-medium rounded-lg hover:bg-[#163d27]"
                   >
                     {volSubmitting ? 'Registering...' : 'Confirm Shift'}
                   </button>

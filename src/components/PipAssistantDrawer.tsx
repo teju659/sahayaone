@@ -89,27 +89,27 @@ export function PipAssistantDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#232b21]/40 flex justify-end"
+      className="fixed inset-0 z-50 bg-[#14261c]/45 flex justify-end"
       role="dialog"
       aria-label="Pip Humanitarian Assistant"
     >
       <div
-        className="w-full max-w-md bg-[#fffbf7] h-full border-l border-[#e4d3c2] flex flex-col"
+        className="w-full max-w-md bg-[#f8faf7] h-full border-l border-[#c7d7c8] flex flex-col"
         dir={langObj.scriptDirection || 'ltr'}
       >
-        <div className="p-5 border-b border-[#e4d3c2] flex items-center justify-between gap-4">
+        <div className="p-5 border-b border-[#c7d7c8] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/src/assets/images/pip_assistant_avatar_1796880143532.jpg"
               alt="Pip the rescue puppy assistant"
               referrerPolicy="no-referrer"
-              className="w-11 h-11 rounded-full object-cover border border-[#e4d3c2] shrink-0"
+              className="w-11 h-11 rounded-full object-cover border border-[#c7d7c8] shrink-0"
             />
             <div className="min-w-0">
-              <h2 className="text-base font-semibold text-[#232b21] truncate">
+              <h2 className="text-base font-semibold text-[#14261c] truncate">
                 Pip — Community Guide
               </h2>
-              <p className="text-xs text-[#6e7a69] truncate">
+              <p className="text-xs text-[#526b5c] truncate">
                 {langObj.nativeName} · Plain-language help
               </p>
             </div>
@@ -118,21 +118,21 @@ export function PipAssistantDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close Pip Assistant"
-            className="p-2 text-[#4f5b4b] hover:text-[#232b21] rounded-lg hover:bg-[#f3e6d8] transition-colors"
+            className="p-2 text-[#344d3e] hover:text-[#14261c] rounded-lg hover:bg-[#e2ebe2] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="px-5 py-3 border-b border-[#e4d3c2] bg-[#f3e6d8] flex items-center justify-between gap-3">
-          <label htmlFor="pip-lang-select" className="text-xs font-medium text-[#4f5b4b] shrink-0">
+        <div className="px-5 py-3 border-b border-[#c7d7c8] bg-[#e2ebe2] flex items-center justify-between gap-3">
+          <label htmlFor="pip-lang-select" className="text-xs font-medium text-[#344d3e] shrink-0">
             Language
           </label>
           <select
             id="pip-lang-select"
             value={language}
             onChange={(e) => onChangeLanguage(e.target.value as LanguageCode)}
-            className="text-xs bg-[#fffbf7] border border-[#d6c0aa] rounded-md px-2.5 py-1.5 text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+            className="text-xs bg-[#f8faf7] border border-[#adc2af] rounded-md px-2.5 py-1.5 text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
           >
             {SUPPORTED_LANGUAGES.map((l) => (
               <option key={l.code} value={l.code}>
@@ -143,22 +143,22 @@ export function PipAssistantDrawer({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
-          <div className="bg-[#e5f0dc] border border-[#c7dcba] rounded-xl p-4 text-sm text-[#232b21] leading-relaxed">
+          <div className="bg-[#d4e2d5] border border-[#a8c3aa] rounded-xl p-4 text-sm text-[#14261c] leading-relaxed">
             {strings.pipGreeting}
           </div>
 
           {messages.length === 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#6e7a69]">Quick questions</p>
+              <p className="text-xs font-medium text-[#526b5c]">Quick questions</p>
               <div className="flex flex-col gap-2">
                 {quickQuestions.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => sendMessage(q)}
-                    className="text-left text-xs text-[#232b21] bg-[#fffbf7] border border-[#e4d3c2] hover:border-[#4e7a45] hover:bg-[#e5f0dc] rounded-lg px-3 py-2.5 transition-colors flex items-center gap-2"
+                    className="text-left text-xs text-[#14261c] bg-[#f8faf7] border border-[#c7d7c8] hover:border-[#1f5135] hover:bg-[#d4e2d5] rounded-lg px-3 py-2.5 transition-colors flex items-center gap-2"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 shrink-0 text-[#4e7a45]" />
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0 text-[#1f5135]" />
                     <span>{q}</span>
                   </button>
                 ))}
@@ -171,8 +171,8 @@ export function PipAssistantDrawer({
               key={idx}
               className={`rounded-xl px-4 py-3 text-sm leading-relaxed ${
                 m.role === 'user'
-                  ? 'bg-[#4e7a45] text-white ml-8'
-                  : 'bg-[#e5f0dc] text-[#232b21] border border-[#c7dcba] mr-8'
+                  ? 'bg-[#1f5135] text-white ml-8'
+                  : 'bg-[#d4e2d5] text-[#14261c] border border-[#a8c3aa] mr-8'
               }`}
             >
               {m.text}
@@ -180,7 +180,7 @@ export function PipAssistantDrawer({
           ))}
 
           {loading && (
-            <div className="text-xs text-[#6e7a69] px-1">Pip is preparing a clear answer...</div>
+            <div className="text-xs text-[#526b5c] px-1">Pip is preparing a clear answer...</div>
           )}
 
           {error && (
@@ -208,19 +208,19 @@ export function PipAssistantDrawer({
             e.preventDefault();
             sendMessage(input);
           }}
-          className="p-4 border-t border-[#e4d3c2] bg-[#fffbf7] flex items-center gap-2"
+          className="p-4 border-t border-[#c7d7c8] bg-[#f8faf7] flex items-center gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask Pip in your language..."
-            className="flex-1 text-sm bg-white border border-[#d6c0aa] rounded-lg px-3.5 py-2.5 text-[#232b21] focus:outline-none focus:ring-2 focus:ring-[#4e7a45]"
+            className="flex-1 text-sm bg-white border border-[#adc2af] rounded-lg px-3.5 py-2.5 text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#1f5135]"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="px-4 py-2.5 bg-[#4e7a45] text-white text-sm font-medium rounded-lg hover:bg-[#3e6436] disabled:opacity-50 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-4 py-2.5 bg-[#1f5135] text-white text-sm font-medium rounded-lg hover:bg-[#163d27] disabled:opacity-50 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <Send className="w-4 h-4" />
             <span>Send</span>
