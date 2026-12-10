@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Send, X, MessageCircle } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, type LanguageCode, type SahayaCase, type Warehouse } from '../types/sahaya.ts';
 import { t } from '../lib/i18n.ts';
@@ -31,6 +31,13 @@ export function PipAssistantDrawer({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const scrollAnchorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      scrollAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [isOpen, messages.length, loading, error]);
 
   if (!isOpen) return null;
 
@@ -56,6 +63,14 @@ export function PipAssistantDrawer({
     setError(null);
 
     try {
+      const mentionedCodes = new Set(
+        (trimmed.match(/\bSAH-[A-Z0-9-]{3,24}\b/gi) ?? []).map((code) => code.toUpperCase())
+      );
+      const prioritizedCases = [
+        ...cases.filter((c) => mentionedCodes.has(c.caseCode.trim().toUpperCase())),
+        ...cases.filter((c) => !mentionedCodes.has(c.caseCode.trim().toUpperCase())),
+      ].slice(0, 25);
+
       const res = await fetch('/api/pip/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -67,13 +82,15 @@ export function PipAssistantDrawer({
             activeCasesCount: cases.length,
             verifiedAssistanceCenters: warehouses
               .filter((w) => w.isPublicAssistancePoint)
-              .slice(0, 6)
+              .slice(0, 10)
               .map((w) => ({ name: w.name, city: w.city, state: w.state })),
-            sampleCaseStatuses: cases.slice(0, 6).map((c) => ({
+            sampleCaseStatuses: prioritizedCases.map((c) => ({
               caseCode: c.caseCode,
               title: c.title,
               status: c.status,
               nextPendingStep: c.nextPendingStep,
+              district: c.location?.district,
+              state: c.location?.state,
             })),
           },
         }),
@@ -179,7 +196,7 @@ export function PipAssistantDrawer({
           {messages.map((m, idx) => (
             <div
               key={idx}
-              className={`rounded-xl px-4 py-3 text-sm leading-relaxed ${
+              className={`rounded-xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                 m.role === 'user'
                   ? 'bg-[#1f5135] text-white ml-8'
                   : 'bg-[#d4e2d5] text-[#14261c] border border-[#a8c3aa] mr-8'
@@ -210,6 +227,7 @@ export function PipAssistantDrawer({
               )}
             </div>
           )}
+          <div ref={scrollAnchorRef} />
         </div>
 
         <form

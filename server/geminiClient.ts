@@ -1,6 +1,6 @@
 import { GoogleGenAI, ThinkingLevel, type Schema } from '@google/genai';
 
-let cachedAi: GoogleGenAI | null = null;
+let cachedEntry: { apiKey: string; client: GoogleGenAI } | null = null;
 
 export class GeminiServiceError extends Error {
   status: number;
@@ -15,7 +15,7 @@ export class GeminiServiceError extends Error {
 }
 
 export function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     throw new GeminiServiceError(
       'GEMINI_API_KEY is not configured in the server environment.',
@@ -23,17 +23,20 @@ export function getGeminiClient(): GoogleGenAI {
       true
     );
   }
-  if (!cachedAi) {
-    cachedAi = new GoogleGenAI({
+  if (!cachedEntry || cachedEntry.apiKey !== apiKey) {
+    cachedEntry = {
       apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
+      client: new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
         },
-      },
-    });
+      }),
+    };
   }
-  return cachedAi;
+  return cachedEntry.client;
 }
 
 export function classifyGeminiError(err: unknown): GeminiServiceError {
@@ -102,6 +105,22 @@ function isRetryable(classified: GeminiServiceError): boolean {
 
 const TEXT_MODEL_CANDIDATES = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'] as const;
 
+async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          reject(new GeminiServiceError(`${label} timed out (503 unavailable).`, 503, true));
+        }, ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 export async function generateStructuredJson<T>(params: {
   systemInstruction: string;
   prompt: string;
@@ -109,24 +128,30 @@ export async function generateStructuredJson<T>(params: {
   maxRetries?: number;
 }): Promise<T> {
   const ai = getGeminiClient();
-  const maxRetries = params.maxRetries ?? 1;
   let lastError: GeminiServiceError | null = null;
 
-  for (const model of TEXT_MODEL_CANDIDATES) {
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+  for (let idx = 0; idx < TEXT_MODEL_CANDIDATES.length; idx++) {
+    const model = TEXT_MODEL_CANDIDATES[idx];
+    const attempts = idx === 0 ? 1 : (params.maxRetries ?? 1) + 1;
+
+    for (let attempt = 0; attempt < attempts; attempt++) {
       try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: params.prompt,
-          config: {
-            systemInstruction: params.systemInstruction,
-            responseMimeType: 'application/json',
-            responseSchema: params.responseSchema,
-            ...(model === 'gemini-4-hydrogen'
-              ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
-              : {}),
-          },
-        });
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model,
+            contents: params.prompt,
+            config: {
+              systemInstruction: params.systemInstruction,
+              responseMimeType: 'application/json',
+              responseSchema: params.responseSchema,
+              ...(model === 'gemini-4-hydrogen'
+                ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+                : {}),
+            },
+          }),
+          idx === 0 ? 12000 : 18000,
+          model
+        );
         const text = (response.text ?? '').trim();
         if (!text) {
           throw new GeminiServiceError('Gemini returned an empty structured response.', 502, false);
@@ -138,9 +163,8 @@ export async function generateStructuredJson<T>(params: {
         if (!isRetryable(classified)) {
           throw classified;
         }
-        if (attempt < maxRetries) {
-          const delayMs = 600 * (attempt + 1) + Math.floor(Math.random() * 200);
-          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        if (attempt + 1 < attempts) {
+          await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
         }
       }
     }
@@ -155,22 +179,28 @@ export async function generateChatResponse(params: {
   maxRetries?: number;
 }): Promise<string> {
   const ai = getGeminiClient();
-  const maxRetries = params.maxRetries ?? 1;
   let lastError: GeminiServiceError | null = null;
 
-  for (const model of TEXT_MODEL_CANDIDATES) {
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+  for (let idx = 0; idx < TEXT_MODEL_CANDIDATES.length; idx++) {
+    const model = TEXT_MODEL_CANDIDATES[idx];
+    const attempts = idx === 0 ? 1 : (params.maxRetries ?? 1) + 1;
+
+    for (let attempt = 0; attempt < attempts; attempt++) {
       try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: params.contents,
-          config: {
-            systemInstruction: params.systemInstruction,
-            ...(model === 'gemini-4-hydrogen'
-              ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
-              : {}),
-          },
-        });
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model,
+            contents: params.contents,
+            config: {
+              systemInstruction: params.systemInstruction,
+              ...(model === 'gemini-4-hydrogen'
+                ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+                : {}),
+            },
+          }),
+          idx === 0 ? 8000 : 15000,
+          model
+        );
         const reply = (response.text ?? '').trim();
         if (!reply) {
           throw new GeminiServiceError('Pip did not receive a complete response.', 502, false);
@@ -182,9 +212,8 @@ export async function generateChatResponse(params: {
         if (!isRetryable(classified)) {
           throw classified;
         }
-        if (attempt < maxRetries) {
-          const delayMs = 600 * (attempt + 1) + Math.floor(Math.random() * 200);
-          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        if (attempt + 1 < attempts) {
+          await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
         }
       }
     }
