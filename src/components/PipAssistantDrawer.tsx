@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Send, X, MessageCircle } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, type LanguageCode, type SahayaCase, type Warehouse } from '../types/sahaya.ts';
 import { t } from '../lib/i18n.ts';
+import { parseJsonResponse } from '../lib/firebase.ts';
 
 interface PipAssistantDrawerProps {
   isOpen: boolean;
@@ -35,11 +36,20 @@ export function PipAssistantDrawer({
 
   const langObj = SUPPORTED_LANGUAGES.find((l) => l.code === language) ?? SUPPORTED_LANGUAGES[0];
 
-  const sendMessage = async (textToSend: string) => {
+  const sendMessage = async (textToSend: string, baseHistory?: ChatMessage[]) => {
     const trimmed = textToSend.trim();
     if (!trimmed || loading) return;
 
-    const nextHistory = [...messages, { role: 'user' as const, text: trimmed }];
+    // Drop any trailing unanswered user turn before appending the new/retried turn
+    const sourceHistory = baseHistory ?? (error && messages[messages.length - 1]?.role === 'user' ? messages.slice(0, -1) : messages);
+    const validAlternatingHistory = sourceHistory.filter((msg, idx, arr) => {
+      if (msg.role === 'user') {
+        return arr[idx + 1]?.role === 'model';
+      }
+      return idx > 0 && arr[idx - 1]?.role === 'user';
+    });
+
+    const nextHistory = [...sourceHistory, { role: 'user' as const, text: trimmed }];
     setMessages(nextHistory);
     setInput('');
     setLoading(true);
@@ -52,7 +62,7 @@ export function PipAssistantDrawer({
         body: JSON.stringify({
           message: trimmed,
           language,
-          history: messages,
+          history: validAlternatingHistory,
           contextSummary: {
             activeCasesCount: cases.length,
             verifiedAssistanceCenters: warehouses
@@ -68,9 +78,9 @@ export function PipAssistantDrawer({
           },
         }),
       });
-      const data = (await res.json()) as { reply?: string; error?: string };
+      const data = await parseJsonResponse<{ reply?: string; error?: string }>(res);
       if (!res.ok || !data.reply) {
-        throw new Error(data.error || 'Pip could not reply right now.');
+        throw new Error(data.error || `Pip could not reply right now (HTTP ${res.status}).`);
       }
       setMessages([...nextHistory, { role: 'model', text: data.reply }]);
     } catch (err) {
@@ -191,8 +201,7 @@ export function PipAssistantDrawer({
                   type="button"
                   onClick={() => {
                     const lastPrompt = messages[messages.length - 1].text;
-                    setMessages(messages.slice(0, -1));
-                    sendMessage(lastPrompt);
+                    void sendMessage(lastPrompt, messages.slice(0, -1));
                   }}
                   className="font-medium underline text-red-900 hover:text-red-950"
                 >

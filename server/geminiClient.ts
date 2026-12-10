@@ -100,6 +100,8 @@ function isRetryable(classified: GeminiServiceError): boolean {
   return classified.status === 503 || classified.status === 429;
 }
 
+const TEXT_MODEL_CANDIDATES = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'] as const;
+
 export async function generateStructuredJson<T>(params: {
   systemInstruction: string;
   prompt: string;
@@ -107,34 +109,40 @@ export async function generateStructuredJson<T>(params: {
   maxRetries?: number;
 }): Promise<T> {
   const ai = getGeminiClient();
-  const maxRetries = params.maxRetries ?? 2;
+  const maxRetries = params.maxRetries ?? 1;
   let lastError: GeminiServiceError | null = null;
 
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: params.prompt,
-        config: {
-          systemInstruction: params.systemInstruction,
-          responseMimeType: 'application/json',
-          responseSchema: params.responseSchema,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        },
-      });
-      const text = (response.text ?? '').trim();
-      if (!text) {
-        throw new GeminiServiceError('Gemini returned an empty structured response.', 502, false);
+  for (const model of TEXT_MODEL_CANDIDATES) {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: params.prompt,
+          config: {
+            systemInstruction: params.systemInstruction,
+            responseMimeType: 'application/json',
+            responseSchema: params.responseSchema,
+            ...(model === 'gemini-4-hydrogen'
+              ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+              : {}),
+          },
+        });
+        const text = (response.text ?? '').trim();
+        if (!text) {
+          throw new GeminiServiceError('Gemini returned an empty structured response.', 502, false);
+        }
+        return JSON.parse(text) as T;
+      } catch (err) {
+        const classified = classifyGeminiError(err);
+        lastError = classified;
+        if (!isRetryable(classified)) {
+          throw classified;
+        }
+        if (attempt < maxRetries) {
+          const delayMs = 600 * (attempt + 1) + Math.floor(Math.random() * 200);
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        }
       }
-      return JSON.parse(text) as T;
-    } catch (err) {
-      const classified = classifyGeminiError(err);
-      lastError = classified;
-      if (attempt < maxRetries && isRetryable(classified)) {
-        await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
-        continue;
-      }
-      throw classified;
     }
   }
 
@@ -147,31 +155,38 @@ export async function generateChatResponse(params: {
   maxRetries?: number;
 }): Promise<string> {
   const ai = getGeminiClient();
-  const maxRetries = params.maxRetries ?? 2;
+  const maxRetries = params.maxRetries ?? 1;
   let lastError: GeminiServiceError | null = null;
 
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: params.contents,
-        config: {
-          systemInstruction: params.systemInstruction,
-        },
-      });
-      const reply = (response.text ?? '').trim();
-      if (!reply) {
-        throw new GeminiServiceError('Pip did not receive a complete response.', 502, false);
+  for (const model of TEXT_MODEL_CANDIDATES) {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: params.contents,
+          config: {
+            systemInstruction: params.systemInstruction,
+            ...(model === 'gemini-4-hydrogen'
+              ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+              : {}),
+          },
+        });
+        const reply = (response.text ?? '').trim();
+        if (!reply) {
+          throw new GeminiServiceError('Pip did not receive a complete response.', 502, false);
+        }
+        return reply;
+      } catch (err) {
+        const classified = classifyGeminiError(err);
+        lastError = classified;
+        if (!isRetryable(classified)) {
+          throw classified;
+        }
+        if (attempt < maxRetries) {
+          const delayMs = 600 * (attempt + 1) + Math.floor(Math.random() * 200);
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        }
       }
-      return reply;
-    } catch (err) {
-      const classified = classifyGeminiError(err);
-      lastError = classified;
-      if (attempt < maxRetries && isRetryable(classified)) {
-        await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
-        continue;
-      }
-      throw classified;
     }
   }
 

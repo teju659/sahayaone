@@ -28,6 +28,7 @@ import {
   saveSwarmRunResults,
   transitionCasePassport,
 } from '../lib/sahayaData.ts';
+import { formatFriendlyError, parseJsonResponse } from '../lib/firebase.ts';
 
 interface CasePassportWorkspaceProps {
   targetCase: SahayaCase;
@@ -70,16 +71,28 @@ export function CasePassportWorkspace({
 
   const linkedOrders = orders.filter((o) => o.caseId === targetCase.id);
 
+  useEffect(() => {
+    if (!selectedWarehouseId && warehouses.length > 0) {
+      setSelectedWarehouseId(warehouses[0].id);
+    }
+  }, [warehouses, selectedWarehouseId]);
+
   const loadPassportLogs = async () => {
-    try {
-      const [tl, execs] = await Promise.all([
-        loadCaseTimeline(targetCase.id),
-        loadAgentExecutionsForCase(targetCase.id, isStaff, user?.uid),
-      ]);
-      setTimeline(tl as unknown as CaseTimelineEvent[]);
-      setExecutions(execs);
-    } catch (err) {
-      console.error('Failed to load Case Passport logs:', err);
+    const [tlResult, execsResult] = await Promise.allSettled([
+      loadCaseTimeline(targetCase.id),
+      loadAgentExecutionsForCase(targetCase.id, isStaff, user?.uid),
+    ]);
+    if (tlResult.status === 'fulfilled') {
+      setTimeline(tlResult.value as unknown as CaseTimelineEvent[]);
+    } else {
+      console.error('Failed to load Case Passport timeline:', tlResult.reason);
+      setTimeline([]);
+    }
+    if (execsResult.status === 'fulfilled') {
+      setExecutions(execsResult.value);
+    } else {
+      console.error('Failed to load Agent Executions:', execsResult.reason);
+      setExecutions([]);
     }
   };
 
@@ -119,8 +132,16 @@ export function CasePassportWorkspace({
           triggeredByUid: user.uid,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await parseJsonResponse<{
+        executions?: AgentExecutionRecord[];
+        updatedAnalysis?: NonNullable<SahayaCase['aiAnalysis']>;
+        weatherConsiderations?: NonNullable<SahayaCase['weatherConsiderations']>;
+        remainingShortages?: SahayaCase['remainingShortages'];
+        suggestedEvidenceStatus?: EvidenceStatus;
+        recommendedPriority?: CasePriority;
+        error?: string;
+      }>(res);
+      if (!res.ok || !data.executions || !data.updatedAnalysis || !data.weatherConsiderations) {
         throw new Error(data.error || 'Swarm orchestration failed.');
       }
       await saveSwarmRunResults({
@@ -130,16 +151,16 @@ export function CasePassportWorkspace({
         executions: data.executions,
         updatedAnalysis: data.updatedAnalysis,
         weatherConsiderations: data.weatherConsiderations,
-        remainingShortages: data.remainingShortages,
-        suggestedEvidenceStatus: data.suggestedEvidenceStatus,
-        recommendedPriority: data.recommendedPriority,
+        remainingShortages: data.remainingShortages ?? [],
+        suggestedEvidenceStatus: data.suggestedEvidenceStatus ?? 'Awaiting verification',
+        recommendedPriority: data.recommendedPriority ?? targetCase.priority,
       });
       setActionPlanDraft(data.updatedAnalysis.recommendedActionPlan || '');
       setActionFeedback('7-Agent Swarm analysis completed and logged to Case Passport.');
       onRefreshData();
       await loadPassportLogs();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to run multi-agent swarm.');
+      setError(formatFriendlyError(err, 'Unable to run multi-agent swarm.'));
     } finally {
       setRunningSwarm(false);
     }
@@ -173,7 +194,7 @@ export function CasePassportWorkspace({
       onRefreshData();
       await loadPassportLogs();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Transition failed.');
+      setError(formatFriendlyError(err, 'Transition failed.'));
     } finally {
       setActionBusy(false);
     }
@@ -221,7 +242,7 @@ export function CasePassportWorkspace({
       onRefreshData();
       await loadPassportLogs();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to create relief order.');
+      setError(formatFriendlyError(err, 'Unable to create relief order.'));
     } finally {
       setActionBusy(false);
     }
@@ -768,7 +789,7 @@ export function CasePassportWorkspace({
                           onRefreshData();
                           await loadPassportLogs();
                         } catch (err) {
-                          setError(err instanceof Error ? err.message : 'Unable to record confirmation.');
+                          setError(formatFriendlyError(err, 'Unable to record confirmation.'));
                         } finally {
                           setActionBusy(false);
                         }

@@ -123,6 +123,9 @@ export async function loadCaseTimeline(caseId: string) {
 }
 
 export async function loadAgentExecutionsForCase(caseId: string, isStaff: boolean, uid?: string) {
+  if (!isStaff && !uid) {
+    return [];
+  }
   const path = 'agent_executions';
   try {
     const q = isStaff
@@ -130,7 +133,7 @@ export async function loadAgentExecutionsForCase(caseId: string, isStaff: boolea
       : query(
           collection(db, path),
           where('caseId', '==', caseId),
-          where('triggeredByUid', '==', uid || '__none__'),
+          where('triggeredByUid', '==', uid as string),
           limit(30)
         );
     const snap = await getDocs(q);
@@ -157,9 +160,10 @@ export async function ensureUserProfile(params: {
       return { profile: data, isStaff };
     }
 
+    const safeDisplayName = (params.displayName || 'Community Member').trim().slice(0, 120) || 'Community Member';
     const newProfile: UserProfile = {
       uid: params.uid,
-      displayName: params.displayName || 'Community Member',
+      displayName: safeDisplayName,
       role: isBootstrappedAdmin ? 'admin' : 'community',
       preferredLanguage: params.preferredLanguage,
     };
@@ -215,6 +219,10 @@ export async function createCasePassport(params: {
 
   const batch = writeBatch(db);
 
+  const safePeopleAffected = Math.min(1000000, Math.max(1, Math.round(Number(params.peopleAffected) || 1)));
+  const safeVulnerableCount = Math.min(1000000, Math.max(0, Math.round(Number(params.vulnerableCount) || 0)));
+  const safeReporterName = (params.reporterName || 'Community Reporter').trim().slice(0, 120) || 'Community Reporter';
+
   batch.set(caseRef, {
     caseCode,
     title: params.title.trim().slice(0, 160),
@@ -226,8 +234,8 @@ export async function createCasePassport(params: {
     },
     category: params.category,
     reportedSituation: params.reportedSituation.trim().slice(0, 2000),
-    peopleAffected: Math.max(1, Math.round(params.peopleAffected)),
-    vulnerableCount: Math.max(0, Math.round(params.vulnerableCount)),
+    peopleAffected: safePeopleAffected,
+    vulnerableCount: safeVulnerableCount,
     evidenceStatus,
     evidenceNotes: (params.evidenceNotes || '').trim().slice(0, 1000),
     requiredSupplies: params.requiredSupplies.slice(0, 10),
@@ -237,7 +245,7 @@ export async function createCasePassport(params: {
     nextPendingStep: 'Run Signal Scout & Trust Verification review',
     nextResponsibleRole: 'Operations Reviewer',
     reporterUid: params.reporterUid,
-    reporterName: params.reporterName.slice(0, 120),
+    reporterName: safeReporterName,
     isPublicVisible: params.isPublicVisible,
     isSimulated: false,
     createdAt: serverTimestamp(),
@@ -258,13 +266,13 @@ export async function createCasePassport(params: {
   batch.set(timelineRef, {
     caseId: caseRef.id,
     actorUid: params.reporterUid,
-    actorName: params.reporterName.slice(0, 120),
+    actorName: safeReporterName,
     actorRole: 'Reporter',
     actionType: 'CASE_REPORTED',
     fromStatus: '',
     toStatus: 'REPORTED',
-    summary: `Case Passport ${caseCode} created for ${params.communityName} (${params.peopleAffected} people affected).`,
-    evidenceNote: params.evidenceNotes?.trim() || 'Initial community report submitted.',
+    summary: `Case Passport ${caseCode} created for ${params.communityName.trim()} (${safePeopleAffected} people affected).`.slice(0, 600),
+    evidenceNote: (params.evidenceNotes?.trim() || 'Initial community report submitted.').slice(0, 600),
     createdAt: serverTimestamp(),
   });
 
@@ -469,22 +477,28 @@ export async function createReliefOrderRecord(params: {
   const orderCode = generateCode('ORD');
   const batch = writeBatch(db);
 
+  const safeActorName = (params.actorName || 'Coordinator').trim().slice(0, 120) || 'Coordinator';
+  const safeDestination = `${params.targetCase.communityName}, ${params.targetCase.location.district}, ${params.targetCase.location.state}`
+    .trim()
+    .slice(0, 200);
+  const safeWarehouseName = params.warehouse.name.trim().slice(0, 140);
+
   batch.set(orderRef, {
     orderCode,
     caseId: params.targetCase.id,
     caseCode: params.targetCase.caseCode,
     sourceWarehouseId: params.warehouse.id,
-    sourceWarehouseName: params.warehouse.name,
-    destination: `${params.targetCase.communityName}, ${params.targetCase.location.district}, ${params.targetCase.location.state}`,
+    sourceWarehouseName: safeWarehouseName,
+    destination: safeDestination,
     requestedSupplies: params.lines.slice(0, 10),
     approvedQuantities: params.initialStatus === 'APPROVED' ? params.lines.slice(0, 10) : [],
     assignedCoordinatorId: params.actorUid,
-    assignedCoordinatorName: params.actorName,
+    assignedCoordinatorName: safeActorName,
     dispatchStatus: params.initialStatus,
     deliveryStatus:
       params.initialStatus === 'APPROVED' ? 'Approved — Awaiting dispatch' : 'Pending coordinator review',
     responsibleUserUid: params.actorUid,
-    responsibleUserName: params.actorName,
+    responsibleUserName: safeActorName,
     cancellationReason: '',
     completionEvidence: '',
     isPublicVisible: params.targetCase.isPublicVisible,
@@ -498,11 +512,12 @@ export async function createReliefOrderRecord(params: {
   batch.update(caseRef, {
     status: newCaseStatus,
     assignedCoordinatorId: params.actorUid,
-    assignedCoordinatorName: params.actorName,
-    nextPendingStep:
+    assignedCoordinatorName: safeActorName,
+    nextPendingStep: (
       params.initialStatus === 'APPROVED'
-        ? `Dispatch relief order ${orderCode} from ${params.warehouse.name}`
-        : `Review and approve relief order ${orderCode}`,
+        ? `Dispatch relief order ${orderCode} from ${safeWarehouseName}`
+        : `Review and approve relief order ${orderCode}`
+    ).slice(0, 200),
     nextResponsibleRole: 'Dispatch Coordinator',
     updatedAt: serverTimestamp(),
   });
@@ -511,14 +526,14 @@ export async function createReliefOrderRecord(params: {
   batch.set(timelineRef, {
     caseId: params.targetCase.id,
     actorUid: params.actorUid,
-    actorName: params.actorName,
+    actorName: safeActorName,
     actorRole: 'Coordinator',
     actionType: 'RELIEF_ORDER_CREATED',
     fromStatus: params.targetCase.status,
     toStatus: newCaseStatus,
-    summary: `Created Relief Order ${orderCode} from ${params.warehouse.name} (${params.lines
+    summary: `Created Relief Order ${orderCode} from ${safeWarehouseName} (${params.lines
       .map((l) => `${l.quantity} ${l.unit} ${l.itemName}`)
-      .join(', ')}).`,
+      .join(', ')}).`.slice(0, 600),
     createdAt: serverTimestamp(),
   });
 
@@ -571,12 +586,12 @@ export async function updateReliefOrderStatus(params: {
     dispatchStatus: params.newStatus,
     deliveryStatus: deliveryMap[params.newStatus],
     approvedQuantities: approvedQty,
-    cancellationReason: params.cancellationReason?.trim() || params.order.cancellationReason || '',
-    completionEvidence: params.completionEvidence?.trim() || params.order.completionEvidence || '',
+    cancellationReason: (params.cancellationReason?.trim() || params.order.cancellationReason || '').slice(0, 400),
+    completionEvidence: (params.completionEvidence?.trim() || params.order.completionEvidence || '').slice(0, 600),
     updatedAt: serverTimestamp(),
   });
 
-  // Update warehouse inventory deterministically when DISPATCHED or DELIVERED
+  // Update warehouse inventory deterministically when APPROVED or DELIVERED
   if (params.warehouse && (params.newStatus === 'APPROVED' || params.newStatus === 'DELIVERED')) {
     const whRef = doc(db, 'warehouses', params.warehouse.id);
     const updatedItems = params.warehouse.items.map((item) => {
@@ -638,7 +653,7 @@ export async function updateReliefOrderStatus(params: {
       status: nextCaseStatus,
       requiredSupplies: updatedSupplies,
       remainingShortages: updatedShortages,
-      nextPendingStep,
+      nextPendingStep: nextPendingStep.slice(0, 200),
       updatedAt: serverTimestamp(),
     });
 
@@ -646,16 +661,17 @@ export async function updateReliefOrderStatus(params: {
     batch.set(timelineRef, {
       caseId: params.targetCase.id,
       actorUid: params.actorUid,
-      actorName: params.actorName,
+      actorName: (params.actorName || 'Logistics Coordinator').trim().slice(0, 120) || 'Logistics Coordinator',
       actorRole: 'Logistics Coordinator',
       actionType: `ORDER_${params.newStatus}`,
       fromStatus: params.targetCase.status,
       toStatus: nextCaseStatus,
-      summary: `Relief Order ${params.order.orderCode} updated to ${params.newStatus}.`,
-      evidenceNote:
+      summary: `Relief Order ${params.order.orderCode} updated to ${params.newStatus}.`.slice(0, 600),
+      evidenceNote: (
         params.completionEvidence?.trim() ||
         params.cancellationReason?.trim() ||
-        deliveryMap[params.newStatus],
+        deliveryMap[params.newStatus]
+      ).slice(0, 600),
       createdAt: serverTimestamp(),
     });
   }
@@ -718,9 +734,9 @@ export async function signupForVolunteerOpportunity(params: {
   batch.set(signupRef, {
     opportunityId: params.opportunity.id,
     userUid: params.userUid,
-    volunteerName: params.volunteerName.slice(0, 120),
-    availability: params.availability.slice(0, 120),
-    skills: params.skills.slice(0, 200),
+    volunteerName: (params.volunteerName || 'Volunteer').trim().slice(0, 120) || 'Volunteer',
+    availability: (params.availability || 'Immediate').trim().slice(0, 120) || 'Immediate',
+    skills: params.skills.trim().slice(0, 200),
     status: 'REGISTERED',
     createdAt: serverTimestamp(),
   });
@@ -739,6 +755,20 @@ export async function signupForVolunteerOpportunity(params: {
 }
 
 export async function seedInitialSahayaRecords(actorUid: string, actorName: string) {
+  const c1Ref = doc(db, 'cases', 'case_sim_godavari_water');
+  const c2Ref = doc(db, 'cases', 'case_sim_cuddalore_med');
+  const c3Ref = doc(db, 'cases', 'case_sim_wayanad_shelter');
+  const o1Ref = doc(db, 'relief_orders', 'order_sim_1');
+
+  // Preserve original createdAt timestamps if simulated records already exist so
+  // re-running "Load Simulated Scenario" passes immutable createdAt Firestore rules.
+  const [c1Snap, c2Snap, c3Snap, o1Snap] = await Promise.all([
+    getDoc(c1Ref),
+    getDoc(c2Ref),
+    getDoc(c3Ref),
+    getDoc(o1Ref),
+  ]);
+
   const batch = writeBatch(db);
 
   const wh1Ref = doc(db, 'warehouses', 'wh_vizag_hub');
@@ -796,9 +826,7 @@ export async function seedInitialSahayaRecords(actorUid: string, actorName: stri
     updatedAt: serverTimestamp(),
   });
 
-  const c1Ref = doc(db, 'cases', 'case_sim_godavari_water');
-  const c2Ref = doc(db, 'cases', 'case_sim_cuddalore_med');
-  const c3Ref = doc(db, 'cases', 'case_sim_wayanad_shelter');
+  const safeActorName = (actorName || 'Coordinator').trim().slice(0, 120) || 'Coordinator';
 
   batch.set(c1Ref, {
     caseCode: 'SAH-2026-1041',
@@ -823,14 +851,14 @@ export async function seedInitialSahayaRecords(actorUid: string, actorName: stri
     status: 'PARTIALLY RESOLVED',
     approvedActionPlan: 'Phase 1 dispatched 120 water jerrycans from Visakhapatnam Depot. Phase 2 requires 230 more jerrycans and 150 ORS kits from Chennai North Hub.',
     assignedCoordinatorId: actorUid,
-    assignedCoordinatorName: actorName,
+    assignedCoordinatorName: safeActorName,
     nextPendingStep: 'Approve Phase 2 Relief Order for remaining water & ORS shortages',
     nextResponsibleRole: 'Operations Coordinator',
-    reporterUid: actorUid,
-    reporterName: actorName,
+    reporterUid: c1Snap.exists() ? (c1Snap.data().reporterUid ?? actorUid) : actorUid,
+    reporterName: c1Snap.exists() ? (c1Snap.data().reporterName ?? safeActorName) : safeActorName,
     isPublicVisible: true,
     isSimulated: true,
-    createdAt: serverTimestamp(),
+    createdAt: c1Snap.exists() ? (c1Snap.data().createdAt ?? serverTimestamp()) : serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
 
@@ -857,11 +885,11 @@ export async function seedInitialSahayaRecords(actorUid: string, actorName: stri
     status: 'UNDER REVIEW',
     nextPendingStep: 'Run Multi-Agent Swarm analysis & verify PHC nurse requisition',
     nextResponsibleRole: 'Verification Reviewer',
-    reporterUid: actorUid,
-    reporterName: actorName,
+    reporterUid: c2Snap.exists() ? (c2Snap.data().reporterUid ?? actorUid) : actorUid,
+    reporterName: c2Snap.exists() ? (c2Snap.data().reporterName ?? safeActorName) : safeActorName,
     isPublicVisible: true,
     isSimulated: true,
-    createdAt: serverTimestamp(),
+    createdAt: c2Snap.exists() ? (c2Snap.data().createdAt ?? serverTimestamp()) : serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
 
@@ -888,18 +916,17 @@ export async function seedInitialSahayaRecords(actorUid: string, actorName: stri
     status: 'APPROVED',
     approvedActionPlan: 'Dispatch 120 thermal blankets and 60 dry ration packs from Wayanad Staging Point.',
     assignedCoordinatorId: actorUid,
-    assignedCoordinatorName: actorName,
+    assignedCoordinatorName: safeActorName,
     nextPendingStep: 'Dispatch Relief Order ORD-2026-4101 and record delivery confirmation',
     nextResponsibleRole: 'Dispatch Coordinator',
-    reporterUid: actorUid,
-    reporterName: actorName,
+    reporterUid: c3Snap.exists() ? (c3Snap.data().reporterUid ?? actorUid) : actorUid,
+    reporterName: c3Snap.exists() ? (c3Snap.data().reporterName ?? safeActorName) : safeActorName,
     isPublicVisible: true,
     isSimulated: true,
-    createdAt: serverTimestamp(),
+    createdAt: c3Snap.exists() ? (c3Snap.data().createdAt ?? serverTimestamp()) : serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
 
-  const o1Ref = doc(db, 'relief_orders', 'order_sim_1');
   batch.set(o1Ref, {
     orderCode: 'ORD-2026-4101',
     caseId: 'case_sim_wayanad_shelter',
@@ -916,15 +943,15 @@ export async function seedInitialSahayaRecords(actorUid: string, actorName: stri
       { itemName: 'Family Dry Ration Packs', unit: 'packs', quantity: 60 },
     ],
     assignedCoordinatorId: actorUid,
-    assignedCoordinatorName: actorName,
+    assignedCoordinatorName: safeActorName,
     dispatchStatus: 'APPROVED',
     deliveryStatus: 'Approved — Ready for loading',
     responsibleUserUid: actorUid,
-    responsibleUserName: actorName,
+    responsibleUserName: safeActorName,
     cancellationReason: '',
     completionEvidence: '',
     isPublicVisible: true,
-    createdAt: serverTimestamp(),
+    createdAt: o1Snap.exists() ? (o1Snap.data().createdAt ?? serverTimestamp()) : serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
 

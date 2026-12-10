@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, Plus, Truck, XCircle } from 'lucide-react';
 import type {
   OrderSupplyLine,
@@ -8,6 +8,7 @@ import type {
   Warehouse,
 } from '../types/sahaya.ts';
 import { createReliefOrderRecord, updateReliefOrderStatus } from '../lib/sahayaData.ts';
+import { formatFriendlyError } from '../lib/firebase.ts';
 
 interface ReliefOrderManagerProps {
   orders: ReliefOrder[];
@@ -44,6 +45,18 @@ export function ReliefOrderManager({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if ((!selectedCaseId || !cases.some((c) => c.id === selectedCaseId)) && cases.length > 0) {
+      setSelectedCaseId(cases[0].id);
+    }
+  }, [cases, selectedCaseId]);
+
+  useEffect(() => {
+    if ((!selectedWarehouseId || !warehouses.some((w) => w.id === selectedWarehouseId)) && warehouses.length > 0) {
+      setSelectedWarehouseId(warehouses[0].id);
+    }
+  }, [warehouses, selectedWarehouseId]);
+
   const filteredOrders = orders.filter((o) =>
     statusFilter === 'ALL' ? true : o.dispatchStatus === statusFilter
   );
@@ -51,8 +64,8 @@ export function ReliefOrderManager({
   const handleCreateOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !isStaff) return;
-    const targetCase = cases.find((c) => c.id === selectedCaseId);
-    const wh = warehouses.find((w) => w.id === selectedWarehouseId);
+    const targetCase = cases.find((c) => c.id === selectedCaseId) || cases[0];
+    const wh = warehouses.find((w) => w.id === selectedWarehouseId) || warehouses[0];
     if (!targetCase || !wh) {
       setError('Select both a valid Case Passport and source Warehouse.');
       return;
@@ -80,7 +93,7 @@ export function ReliefOrderManager({
       setShowCreateForm(false);
       onRefreshData();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to create relief order.');
+      setError(formatFriendlyError(err, 'Unable to create relief order.'));
     } finally {
       setBusyId(null);
     }
@@ -109,7 +122,7 @@ export function ReliefOrderManager({
       setModalText('');
       onRefreshData();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Order transition failed.');
+      setError(formatFriendlyError(err, 'Order transition failed.'));
     } finally {
       setBusyId(null);
     }

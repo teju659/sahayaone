@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
 import type { NeedCategory, SupplyRequirement } from '../types/sahaya.ts';
 import { createCasePassport } from '../lib/sahayaData.ts';
-import { signInWithGoogle } from '../lib/firebase.ts';
+import { formatFriendlyError, signInWithGoogle } from '../lib/firebase.ts';
 
 interface ReportNeedModalProps {
   isOpen: boolean;
@@ -130,7 +130,7 @@ export function ReportNeedModal({
       onCreated(created.caseId, created.caseCode);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to submit case report.');
+      setError(formatFriendlyError(err, 'Unable to submit case report.'));
     } finally {
       setSubmitting(false);
     }

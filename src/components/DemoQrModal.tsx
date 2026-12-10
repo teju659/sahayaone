@@ -3,7 +3,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { CheckCircle2, X } from 'lucide-react';
 import type { Campaign } from '../types/sahaya.ts';
 import { recordDemoQrContribution } from '../lib/sahayaData.ts';
-import { signInWithGoogle } from '../lib/firebase.ts';
+import { formatFriendlyError, parseJsonResponse, signInWithGoogle } from '../lib/firebase.ts';
 
 interface DemoQrModalProps {
   campaign: Campaign | null;
@@ -55,12 +55,12 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
           amountInr: Math.round(amt),
         }),
       });
-      const data = (await res.json()) as {
+      const data = await parseJsonResponse<{
         upiUri?: string;
         demoReferenceId?: string;
         disclaimer?: string;
         error?: string;
-      };
+      }>(res);
       if (!res.ok || !data.upiUri || !data.demoReferenceId) {
         throw new Error(data.error || 'Could not generate Demo QR.');
       }
@@ -70,7 +70,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
         disclaimer: data.disclaimer || 'Demo QR mode — No real money processed.',
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'QR generation failed.');
+      setError(formatFriendlyError(err, 'QR generation failed.'));
     } finally {
       setLoadingQr(false);
     }
@@ -91,7 +91,7 @@ export function DemoQrModal({ campaign, onClose, user, onContributed }: DemoQrMo
       setConfirmedCode(code);
       onContributed();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to record demo contribution.');
+      setError(formatFriendlyError(err, 'Unable to record demo contribution.'));
     } finally {
       setConfirming(false);
     }

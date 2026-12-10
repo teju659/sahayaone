@@ -17,6 +17,7 @@ import type {
   Warehouse,
 } from '../types/sahaya.ts';
 import { seedInitialSahayaRecords } from '../lib/sahayaData.ts';
+import { formatFriendlyError } from '../lib/firebase.ts';
 
 interface OperationsCommandCentreProps {
   cases: SahayaCase[];
@@ -138,7 +139,7 @@ export function OperationsCommandCentre({
       await seedInitialSahayaRecords(user.uid, user.displayName);
       onRefreshData();
     } catch (err) {
-      setSeedError(err instanceof Error ? err.message : 'Unable to seed sample data.');
+      setSeedError(formatFriendlyError(err, 'Unable to seed sample data.'));
     } finally {
       setSeeding(false);
     }

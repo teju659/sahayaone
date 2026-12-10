@@ -19,7 +19,7 @@ import {
 } from '../types/sahaya.ts';
 import { t } from '../lib/i18n.ts';
 import { signupForVolunteerOpportunity } from '../lib/sahayaData.ts';
-import { signInWithGoogle } from '../lib/firebase.ts';
+import { formatFriendlyError, signInWithGoogle } from '../lib/firebase.ts';
 
 interface CommunityHomeProps {
   language: LanguageCode;
@@ -88,7 +88,7 @@ export function CommunityHome({
       setVolunteerModalOpp(null);
       onRefreshData();
     } catch (err) {
-      setVolMessage(err instanceof Error ? err.message : 'Sign-up could not be completed.');
+      setVolMessage(formatFriendlyError(err, 'Sign-up could not be completed.'));
     } finally {
       setVolSubmitting(false);
     }

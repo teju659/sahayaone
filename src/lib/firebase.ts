@@ -111,3 +111,34 @@ export async function signInWithGoogle(): Promise<UserCredential | null> {
 export async function signOutUser() {
   return signOut(auth);
 }
+
+export function formatFriendlyError(err: unknown, fallback: string): string {
+  const raw = err instanceof Error ? err.message : typeof err === 'string' ? err : '';
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw) as {
+      error?: string;
+      operationType?: string;
+      path?: string;
+    };
+    if (parsed && typeof parsed.error === 'string') {
+      const scope = parsed.path ? ` (${parsed.operationType ?? 'operation'} on ${parsed.path})` : '';
+      return `${parsed.error}${scope}`;
+    }
+  } catch {
+    // Plain string error
+  }
+  return raw;
+}
+
+export async function parseJsonResponse<T>(res: Response): Promise<T> {
+  const text = await res.text();
+  if (!text.trim()) {
+    return {} as T;
+  }
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new Error(`Server returned an invalid response (HTTP ${res.status}).`);
+  }
+}

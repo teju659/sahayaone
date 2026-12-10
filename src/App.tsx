@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   auth,
+  formatFriendlyError,
   signInWithGoogle,
   signOutUser,
   testFirestoreConnection,
@@ -58,9 +59,11 @@ function SahayaAppContent() {
 
   useEffect(() => {
     testFirestoreConnection();
+    let cancelled = false;
     const unsub = onAuthStateChanged(auth, async (u) => {
-      setFirebaseUser(u);
       if (u) {
+        let nextProfile: UserProfile | null = null;
+        let nextIsStaff = u.email === 'tejeswaninandyala1104@gmail.com';
         try {
           const res = await ensureUserProfile({
             uid: u.uid,
@@ -68,19 +71,27 @@ function SahayaAppContent() {
             email: u.email,
             preferredLanguage: language,
           });
-          setProfile(res.profile);
-          setIsStaff(res.isStaff);
+          nextProfile = res.profile;
+          nextIsStaff = res.isStaff;
         } catch (err) {
           console.error('Profile sync error:', err);
-          setIsStaff(u.email === 'tejeswaninandyala1104@gmail.com');
         }
+        if (cancelled) return;
+        setProfile(nextProfile);
+        setIsStaff(nextIsStaff);
+        setFirebaseUser(u);
       } else {
+        if (cancelled) return;
         setProfile(null);
         setIsStaff(false);
+        setFirebaseUser(null);
       }
       setAuthReady(true);
     });
-    return unsub;
+    return () => {
+      cancelled = true;
+      unsub();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -98,15 +109,15 @@ function SahayaAppContent() {
       setOrders(data.orders);
       setCampaigns(data.campaigns);
       setVolunteers(data.volunteers);
-      if (!selectedCaseId && data.cases.length > 0) {
-        setSelectedCaseId(data.cases[0].id);
+      if (data.cases.length > 0) {
+        setSelectedCaseId((prev) => prev || data.cases[0].id);
       }
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Unable to load SAHAYA ONE records.');
+      setLoadError(formatFriendlyError(err, 'Unable to load SAHAYA ONE records.'));
     } finally {
       setLoadingData(false);
     }
-  }, [authReady, firebaseUser?.uid, isStaff, selectedCaseId]);
+  }, [authReady, firebaseUser?.uid, isStaff]);
 
   useEffect(() => {
     refreshData();
